@@ -1,8 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { env } from "@/lib/env";
 
 export async function createClient() {
+  // The Supabase client reads the clock (token expiry), so it must only run at
+  // request time, never while Next.js prerenders the static shell.
+  await io();
   const cookieStore = await cookies();
   return createServerClient(env.supabaseUrl, env.supabaseKey, {
     cookies: {
