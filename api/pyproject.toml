@@ -10,6 +10,7 @@ dependencies = [
   "pyjwt[crypto]>=2.10",
   "psycopg[binary,pool]>=3.2",
   "boto3>=1.35",
+  "pymupdf>=1.25",
 ]
 
 [dependency-groups]

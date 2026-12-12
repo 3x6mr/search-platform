@@ -33,6 +33,7 @@ class Storage(Protocol):
     def abort_multipart(self, key: str, upload_id: str) -> None: ...
     def object_size(self, key: str) -> int | None: ...
     def delete_object(self, key: str) -> None: ...
+    def download(self, key: str, dest: str) -> None: ...
     def presign_get(self, key: str, filename: str) -> str: ...
 
 
@@ -102,6 +103,9 @@ class R2Storage:
 
     def delete_object(self, key: str) -> None:
         self.s3.delete_object(Bucket=self.bucket, Key=key)
+
+    def download(self, key: str, dest: str) -> None:
+        self.s3.download_file(self.bucket, key, dest)
 
     def presign_get(self, key: str, filename: str) -> str:
         safe = filename.replace('"', "")

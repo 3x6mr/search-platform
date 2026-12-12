@@ -69,6 +69,7 @@ class FakeStorage:
     def __init__(self) -> None:
         self.uploads: dict[str, dict] = {}
         self.objects: dict[str, int] = {}
+        self.blobs: dict[str, bytes] = {}
         self.aborted: list[str] = []
 
     def create_multipart(self, key: str, content_type: str) -> str:
@@ -90,6 +91,14 @@ class FakeStorage:
     def abort_multipart(self, key: str, upload_id: str) -> None:
         self.uploads.pop(upload_id, None)
         self.aborted.append(upload_id)
+
+    def put_object(self, key: str, data: bytes) -> None:
+        self.objects[key] = len(data)
+        self.blobs[key] = data
+
+    def download(self, key: str, dest) -> None:
+        with open(dest, "wb") as f:
+            f.write(self.blobs[key])
 
     def object_size(self, key: str) -> int | None:
         return self.objects.get(key)
