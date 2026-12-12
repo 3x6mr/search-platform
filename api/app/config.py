@@ -13,6 +13,15 @@ class Settings(BaseSettings):
     web_origin: str = "http://localhost:3000"
     jwt_audience: str = "authenticated"
 
+    # Postgres: use Supabase's pooler (Supavisor) connection string.
+    database_url: str = ""
+
+    # Cloudflare R2 (S3-compatible). Token must be scoped to this one bucket.
+    r2_account_id: str = ""
+    r2_access_key_id: str = ""
+    r2_secret_access_key: str = ""
+    r2_bucket: str = ""
+
     @property
     def jwt_issuer(self) -> str:
         return f"{self.supabase_url.rstrip('/')}/auth/v1"

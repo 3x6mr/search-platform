@@ -1,15 +1,28 @@
 """FastAPI entry point."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.auth import UserDep
 from app.config import Settings, get_settings
+from app.db import open_pool
+from app.files import router as files_router
+from app.uploads import router as uploads_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
-    app = FastAPI(title="Search Platform API", docs_url=None, redoc_url=None)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.pool = open_pool(settings.database_url) if settings.database_url else None
+        yield
+        if app.state.pool is not None:
+            app.state.pool.close()
+
+    app = FastAPI(title="Search Platform API", docs_url=None, redoc_url=None, lifespan=lifespan)
 
     app.add_middleware(
         CORSMiddleware,
@@ -37,4 +50,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def me(user: UserDep) -> dict[str, str | None]:
         return {"id": str(user.id), "email": user.email}
 
+    app.include_router(uploads_router)
+    app.include_router(files_router)
     return app
