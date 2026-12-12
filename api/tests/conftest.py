@@ -96,6 +96,10 @@ class FakeStorage:
         self.objects[key] = len(data)
         self.blobs[key] = data
 
+    def upload(self, key: str, src, content_type: str) -> None:
+        with open(src, "rb") as f:
+            self.put_object(key, f.read())
+
     def download(self, key: str, dest) -> None:
         with open(dest, "wb") as f:
             f.write(self.blobs[key])

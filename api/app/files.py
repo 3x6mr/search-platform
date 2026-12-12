@@ -100,6 +100,56 @@ def chunk_location(file_id: FileId, chunk_id: int, user: UserDep, conn: ConnDep)
     return ChunkLocation(**loc)
 
 
+class TranscriptLine(BaseModel):
+    id: int
+    t_start: float
+    t_end: float
+    text: str
+
+
+class Transcript(BaseModel):
+    lines: list[TranscriptLine]
+
+
+@router.get("/{file_id}/transcript")
+def transcript(file_id: FileId, user: UserDep, conn: ConnDep) -> Transcript:
+    """The timed passages of a video/audio file, in order, for the transcript panel."""
+    if not conn.execute(
+        "select 1 from files where id = %s and owner_id = %s", (file_id, user.id)
+    ).fetchone():
+        raise not_found()
+    rows = conn.execute(
+        """select id, t_start, t_end, text from chunks
+            where file_id = %s and owner_id = %s and t_start is not null
+            order by seq limit 5000""",
+        (file_id, user.id),
+    ).fetchall()
+    return Transcript(
+        lines=[
+            TranscriptLine(id=r[0], t_start=float(r[1]), t_end=float(r[2]), text=r[3]) for r in rows
+        ]
+    )
+
+
+@router.post("/{file_id}/retry")
+def retry(file_id: FileId, user: UserDep, conn: ConnDep) -> dict[str, str]:
+    """Queue a failed file for processing again."""
+    row = conn.execute(
+        """update files set status = 'queued', error = null
+            where id = %s and owner_id = %s and status = 'failed' returning id""",
+        (file_id, user.id),
+    ).fetchone()
+    if row is None:
+        exists = conn.execute(
+            "select 1 from files where id = %s and owner_id = %s", (file_id, user.id)
+        ).fetchone()
+        if not exists:
+            raise not_found()
+        raise HTTPException(status.HTTP_409_CONFLICT, "Only failed files can be retried.")
+    conn.execute("insert into jobs (file_id) values (%s)", (file_id,))
+    return {"status": "queued"}
+
+
 @router.delete("/{file_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_file(file_id: FileId, user: UserDep, conn: ConnDep, storage: StorageDep) -> Response:
     row = conn.execute(

@@ -37,9 +37,10 @@ export type ChunkLocation = {
   text: string;
 };
 
-export function passageHref(fileId: string, p: Pick<Passage, "chunk_id" | "page">, q: string) {
+export function passageHref(fileId: string, p: Pick<Passage, "chunk_id" | "page" | "t_start">, q: string) {
   const params = new URLSearchParams({ chunk: String(p.chunk_id) });
   if (p.page) params.set("page", String(p.page));
+  if (p.t_start != null) params.set("t", String(Math.floor(p.t_start)));
   if (q) params.set("q", q);
   return `/files/${fileId}?${params}`;
 }

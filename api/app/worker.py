@@ -19,6 +19,7 @@ from pathlib import Path
 import psycopg
 
 from app.extract import ExtractResult, PermanentError
+from app.extract.media import Transcriber, transcribe_media
 from app.storage import Storage
 
 log = logging.getLogger("worker")
@@ -31,9 +32,16 @@ IDLE_SLEEP_S = 2.0
 
 Connect = Callable[[], AbstractContextManager[psycopg.Connection]]
 Extract = Callable[[str, Path], ExtractResult]
+Convert = Callable[[Path, Path], Path]  # docx -> pdf in a work dir
 
 
 # --------------------------------------------------------------------------- extraction
+
+
+def _ocr_languages() -> str:
+    import os
+
+    return os.environ.get("OCR_LANGUAGES", "eng")
 
 
 def extract_file(kind: str, path: str) -> ExtractResult:
@@ -41,7 +49,7 @@ def extract_file(kind: str, path: str) -> ExtractResult:
     if kind == "pdf":
         from app.extract.pdf import extract_pdf
 
-        return extract_pdf(Path(path))
+        return extract_pdf(Path(path), ocr_languages=_ocr_languages())
     if kind == "text":
         from app.extract.text import extract_text
 
@@ -136,7 +144,14 @@ def _retry_later(connect: Connect, job_id: int, file_id, attempts: int, detail: 
         conn.execute("update files set status = 'queued' where id = %s", (file_id,))
 
 
-def _store(connect: Connect, job_id: int, file_id, owner_id, result: ExtractResult) -> None:
+def _store(
+    connect: Connect,
+    job_id: int,
+    file_id,
+    owner_id,
+    result: ExtractResult,
+    viewer_key: str | None = None,
+) -> None:
     with connect() as conn:  # one transaction: readers never see half a file
         conn.execute("delete from chunks where file_id = %s", (file_id,))
         with conn.cursor().copy(_COPY_CHUNKS) as copy:
@@ -156,9 +171,10 @@ def _store(connect: Connect, job_id: int, file_id, owner_id, result: ExtractResu
                     )
                 )
         conn.execute(
-            """update files set status = 'ready', error = null, page_count = %s, duration_s = %s
+            """update files set status = 'ready', error = null, page_count = %s, duration_s = %s,
+                      viewer_key = coalesce(%s, viewer_key)
                 where id = %s""",
-            (result.page_count, result.duration_s, file_id),
+            (result.page_count, result.duration_s, viewer_key, file_id),
         )
         conn.execute(
             "update jobs set status = 'done', locked_at = null, last_error = null where id = %s",
@@ -166,7 +182,20 @@ def _store(connect: Connect, job_id: int, file_id, owner_id, result: ExtractResu
         )
 
 
-def run_once(connect: Connect, storage: Storage, *, extract: Extract = run_extractor) -> bool:
+def _default_convert(src: Path, work: Path) -> Path:
+    from app.extract.docx import convert_docx
+
+    return convert_docx(src, work)
+
+
+def run_once(
+    connect: Connect,
+    storage: Storage,
+    *,
+    extract: Extract = run_extractor,
+    convert: Convert = _default_convert,
+    transcribe: Transcriber | None = None,
+) -> bool:
     """Process at most one job. Returns False when there was nothing to do."""
     with connect() as conn:
         job = conn.execute(_CLAIM).fetchone()
@@ -184,12 +213,26 @@ def run_once(connect: Connect, storage: Storage, *, extract: Extract = run_extra
     log.info("job %s: %s file %s (attempt %s)", job_id, kind, file_id, attempts)
 
     try:
+        viewer_key = None
         with tempfile.TemporaryDirectory(prefix="sp-") as tmp:
-            path = Path(tmp) / "original"
+            work = Path(tmp)
+            path = work / "original"
             storage.download(key, str(path))
             check_type(kind, path)
-            result = extract(kind, path)
-        _store(connect, job_id, file_id, owner_id, result)
+            if kind == "doc":
+                # Word -> PDF once; the PDF is what the viewer shows and what gets indexed,
+                # so page numbers in results match the page the viewer opens.
+                pdf = convert(path, work)
+                viewer_key = key.rsplit("/", 1)[0] + "/viewer.pdf"
+                storage.upload(viewer_key, str(pdf), "application/pdf")
+                result = extract("pdf", pdf)
+            elif kind in ("video", "audio"):
+                if transcribe is None:
+                    raise PermanentError("Transcription isn't set up yet.")
+                result = transcribe_media(path, work, transcribe)
+            else:
+                result = extract(kind, path)
+        _store(connect, job_id, file_id, owner_id, result, viewer_key)
         log.info("job %s: ready, %s chunks", job_id, len(result.chunks))
     except psycopg.errors.ForeignKeyViolation:
         log.info("job %s: file was deleted while processing", job_id)
@@ -220,10 +263,18 @@ def main() -> None:
     from app.config import get_settings
     from app.db import open_pool
     from app.storage import get_storage
+    from app.transcribe import GroqTranscriber
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
-    pool = open_pool(get_settings().database_url)
+    settings = get_settings()
+    import os
+
+    os.environ.setdefault("OCR_LANGUAGES", settings.ocr_languages)
+    if settings.soffice_bin:
+        os.environ.setdefault("SOFFICE_BIN", settings.soffice_bin)
+    pool = open_pool(settings.database_url)
     storage = get_storage()
+    transcriber = GroqTranscriber(settings.groq_api_key, settings.groq_model)
     stopping = False
 
     def stop(*_):
@@ -236,7 +287,7 @@ def main() -> None:
     log.info("worker started")
     while not stopping:
         try:
-            if not run_once(pool.connection, storage):
+            if not run_once(pool.connection, storage, transcribe=transcriber):
                 time.sleep(IDLE_SLEEP_S)
         except Exception:
             log.exception("worker loop error")

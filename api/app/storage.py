@@ -34,6 +34,7 @@ class Storage(Protocol):
     def object_size(self, key: str) -> int | None: ...
     def delete_object(self, key: str) -> None: ...
     def download(self, key: str, dest: str) -> None: ...
+    def upload(self, key: str, src: str, content_type: str) -> None: ...
     def presign_get(self, key: str, filename: str) -> str: ...
 
 
@@ -106,6 +107,9 @@ class R2Storage:
 
     def download(self, key: str, dest: str) -> None:
         self.s3.download_file(self.bucket, key, dest)
+
+    def upload(self, key: str, src: str, content_type: str) -> None:
+        self.s3.upload_file(src, self.bucket, key, ExtraArgs={"ContentType": content_type})
 
     def presign_get(self, key: str, filename: str) -> str:
         safe = filename.replace('"', "")

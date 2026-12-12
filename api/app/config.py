@@ -22,6 +22,15 @@ class Settings(BaseSettings):
     r2_secret_access_key: str = ""
     r2_bucket: str = ""
 
+    # Transcription (Groq's OpenAI-compatible Whisper endpoint).
+    groq_api_key: str = ""
+    groq_model: str = "whisper-large-v3-turbo"
+
+    # Scanned PDFs: Tesseract language codes, e.g. "eng+ara".
+    ocr_languages: str = "eng"
+    # LibreOffice binary; found automatically when empty.
+    soffice_bin: str = ""
+
     @property
     def jwt_issuer(self) -> str:
         return f"{self.supabase_url.rstrip('/')}/auth/v1"

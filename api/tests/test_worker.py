@@ -151,7 +151,7 @@ def test_unsupported_kind_fails_clearly(db, storage, connect):
     )
     worker.run_once(connect, storage, extract=inline)
     status, error, _ = file_row(db, file_id)
-    assert status == "failed" and "isn't available yet" in error
+    assert status == "failed" and "isn't set up yet" in error  # no transcriber configured
 
 
 def _slow(kind, path):  # module-level so the child process can import it

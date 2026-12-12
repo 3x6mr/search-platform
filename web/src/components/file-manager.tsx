@@ -94,6 +94,15 @@ export function FileManager() {
     refresh();
   }
 
+  async function retry(f: FileRow) {
+    try {
+      await api(`/files/${f.id}/retry`, { method: "POST" });
+    } catch (e) {
+      setListError(e instanceof Error ? e.message : "Could not retry the file.");
+    }
+    refresh();
+  }
+
   function addFiles(list: FileList | null) {
     if (!list) return;
     for (const file of Array.from(list)) {
@@ -210,6 +219,15 @@ export function FileManager() {
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <StatusChip status={f.status} />
+                  {f.status === "failed" && (
+                    <button
+                      onClick={() => retry(f)}
+                      className="text-xs text-muted hover:text-foreground"
+                      aria-label={`Retry ${f.name}`}
+                    >
+                      Retry
+                    </button>
+                  )}
                   <button
                     onClick={() => remove(f)}
                     className="text-xs text-muted hover:text-danger"

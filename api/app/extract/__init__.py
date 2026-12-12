@@ -39,6 +39,7 @@ class ExtractResult:
     duration_s: float | None = None
     page_texts: dict[int, str] = field(default_factory=dict)
     pages_without_text: list[int] = field(default_factory=list)
+    ocr_pages: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -48,6 +49,22 @@ class Segment:
     start: int
     end: int
     bbox: Rect | None = None
+    # (start, end, rect) of each text line inside the segment, when known. Lets a passage
+    # cut out of a large block be highlighted by its own lines instead of the whole block.
+    lines: list[tuple[int, int, Rect]] = field(default_factory=list)
+
+    def rects_for(self, start: int, end: int) -> list[Rect]:
+        hits = [r for s, e, r in self.lines if s < end and e > start]
+        if not hits:
+            return [self.bbox] if self.bbox else []
+        return [
+            (
+                min(r[0] for r in hits),
+                min(r[1] for r in hits),
+                max(r[2] for r in hits),
+                max(r[3] for r in hits),
+            )
+        ]
 
 
 def group_segments(
@@ -84,7 +101,7 @@ def group_segments(
             flush()
             for i in range(0, len(spans), SPLIT_WORDS):
                 piece = spans[i : i + SPLIT_WORDS]
-                emit(piece[0][0], piece[-1][1], [seg.bbox] if seg.bbox else [])
+                emit(piece[0][0], piece[-1][1], seg.rects_for(piece[0][0], piece[-1][1]))
             continue
         if current_words + len(spans) > MAX_WORDS:
             flush()

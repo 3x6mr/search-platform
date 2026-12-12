@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { MediaPlayer } from "@/components/media-player";
 import { TextViewer } from "@/components/text-viewer";
 import { api } from "@/lib/browser-api";
 import { queryTerms } from "@/lib/highlight";
@@ -22,11 +23,20 @@ export function FileView() {
   const q = params.get("q") ?? "";
   const chunkId = params.get("chunk");
   const pageParam = Number(params.get("page")) || 1;
+  const tParam = params.get("t") != null ? Number(params.get("t")) : null;
 
   const [file, setFile] = useState<FileDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [location, setLocation] = useState<ChunkLocation | null>(null);
   const [matches, setMatches] = useState<Passage[]>([]);
+
+  async function refreshUrl() {
+    try {
+      setFile(await api<FileDetail>(`/files/${id}`));
+    } catch {
+      /* keep the old link; the player shows its own error */
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -66,9 +76,10 @@ export function FileView() {
   const index = useMemo(() => matches.findIndex((m) => String(m.chunk_id) === chunkId), [matches, chunkId]);
   const activeLocation = location && String(location.id) === chunkId ? location : null;
 
-  function go(p: { page?: number | null; chunk?: number | null }) {
+  function go(p: { page?: number | null; chunk?: number | null; t?: number | null }) {
     const next = new URLSearchParams(params);
     if (p.page) next.set("page", String(p.page));
+    if (p.t != null) next.set("t", String(Math.floor(p.t)));
     if (p.chunk !== undefined) {
       if (p.chunk === null) next.delete("chunk");
       else next.set("chunk", String(p.chunk));
@@ -79,7 +90,7 @@ export function FileView() {
   function step(delta: number) {
     if (!matches.length) return;
     const i = index < 0 ? (delta > 0 ? 0 : matches.length - 1) : (index + delta + matches.length) % matches.length;
-    go({ page: matches[i].page, chunk: matches[i].chunk_id });
+    go({ page: matches[i].page, chunk: matches[i].chunk_id, t: matches[i].t_start });
   }
 
   if (error) return <p className="text-sm text-danger">{error}</p>;
@@ -127,6 +138,17 @@ export function FileView() {
         />
       )}
       {file.url && file.kind === "text" && <TextViewer url={file.url} location={activeLocation} />}
+      {file.url && (file.kind === "video" || file.kind === "audio") && (
+        <MediaPlayer
+          fileId={id}
+          kind={file.kind}
+          url={file.url}
+          start={activeLocation?.t_start ?? tParam}
+          activeChunk={chunkId ? Number(chunkId) : null}
+          terms={terms}
+          onRefreshUrl={refreshUrl}
+        />
+      )}
     </section>
   );
 }
