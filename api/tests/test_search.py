@@ -122,6 +122,12 @@ def test_typo_correction_never_uses_another_users_words(make_client, add):
     assert body["results"] == [] and body["corrected"] is None
 
 
+def test_nonsense_is_not_corrected_into_unrelated_words(make_client, add):
+    add(USER_A, "a.pdf", [(1, "the word inexistent appears here")])
+    body = search(make_client(), q="xqzvbnonexistent")
+    assert body["results"] == [] and body["corrected"] is None
+
+
 def test_correct_words_are_not_changed(make_client, add):
     add(USER_A, "a.pdf", [(1, "alpha beta")])
     body = search(make_client(), q="alpha gamma")  # gamma is nowhere: no rewrite to junk

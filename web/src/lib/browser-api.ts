@@ -28,10 +28,18 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   if (!res.ok) {
     let detail = `Request failed (${res.status}).`;
+    let ref = res.headers.get("X-Request-ID");
     try {
       const body = await res.json();
       if (typeof body.detail === "string") detail = body.detail;
+      if (typeof body.request_id === "string") ref = body.request_id;
     } catch {}
+    if (res.status === 429) {
+      const wait = Number(res.headers.get("Retry-After"));
+      if (wait > 0) detail = `${detail} (about ${wait}s)`;
+    }
+    // Server-side failures carry a reference that matches the server logs.
+    if (res.status >= 500 && ref) detail = `${detail} Reference: ${ref}`;
     throw new ApiError(res.status, detail);
   }
   return (res.status === 204 ? undefined : await res.json()) as T;

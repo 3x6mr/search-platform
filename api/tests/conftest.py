@@ -2,7 +2,6 @@
 
 import os
 import uuid
-from pathlib import Path
 
 import psycopg
 import pytest
@@ -12,9 +11,9 @@ from app.auth import CurrentUser, get_current_user
 from app.config import Settings, get_settings
 from app.db import get_conn
 from app.main import create_app
+from app.migrate import migrate
 from app.storage import Part, get_storage
 
-MIGRATIONS = Path(__file__).resolve().parents[2] / "infra" / "migrations"
 TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql://postgres@localhost:54329/sp_test")
 
 # Supabase provides these; a plain Postgres needs stand-ins before the migration runs.
@@ -47,8 +46,8 @@ def database():
             "drop schema if exists auth cascade; drop schema if exists extensions cascade;"
         )
         conn.execute(SUPABASE_STUBS)
-        for sql in sorted(MIGRATIONS.glob("*.sql")):
-            conn.execute(sql.read_text())
+    migrate(TEST_DB, log=lambda _msg: None)  # the same runner deployments use
+    with psycopg.connect(TEST_DB, autocommit=True) as conn:
         conn.execute(
             "insert into auth.users (id, email) values (%s, %s), (%s, %s)",
             (USER_A.id, USER_A.email, USER_B.id, USER_B.email),
@@ -59,7 +58,10 @@ def database():
 @pytest.fixture
 def db(database):
     with psycopg.connect(database, autocommit=True) as conn:
-        conn.execute("truncate public.jobs, public.chunks, public.files restart identity cascade")
+        conn.execute(
+            "truncate public.jobs, public.chunks, public.files, public.lexemes"
+            " restart identity cascade"
+        )
         yield conn
 
 

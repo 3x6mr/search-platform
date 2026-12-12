@@ -136,7 +136,21 @@ export function SearchView() {
       )}
 
       {results && results.length === 0 && !loading && (
-        <p className="mt-8 text-sm text-muted">No matches for “{urlQ}”.</p>
+        <div className="mt-8 rounded-lg border border-border p-5 text-sm">
+          <p className="font-medium">No matches for “{urlQ}”{urlType && " in this file type"}.</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+            {urlType && (
+              <li>
+                <Link href={`/search?${new URLSearchParams({ q: urlQ })}`} className="underline">
+                  Search all file types
+                </Link>
+              </li>
+            )}
+            {urlQ.includes('"') && <li>Remove the quotes to match the words anywhere, not only as a phrase.</li>}
+            {urlQ.trim().split(/\s+/).length > 2 && <li>Try fewer words — every word must appear.</li>}
+            <li>Files still being processed become searchable once they show “Ready”.</li>
+          </ul>
+        </div>
       )}
 
       <ol className="mt-4 space-y-4">

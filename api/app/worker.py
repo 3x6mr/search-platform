@@ -262,11 +262,13 @@ def run_once(
 def main() -> None:
     from app.config import get_settings
     from app.db import open_pool
+    from app.observability import configure_logging, init_error_tracking
     from app.storage import get_storage
     from app.transcribe import GroqTranscriber
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     settings = get_settings()
+    configure_logging(settings)
+    init_error_tracking(settings, "worker")
     import os
 
     os.environ.setdefault("OCR_LANGUAGES", settings.ocr_languages)

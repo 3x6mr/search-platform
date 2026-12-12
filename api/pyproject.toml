@@ -12,6 +12,7 @@ dependencies = [
   "boto3>=1.35",
   "pymupdf>=1.25",
   "httpx>=0.28",
+  "sentry-sdk>=2.20",
 ]
 
 [dependency-groups]

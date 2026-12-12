@@ -114,17 +114,20 @@ _FTS_RANKED = _SEARCH.format(
 )
 _FTS_IN_FILE = _SEARCH.format(hits_order="c.seq", final_order="t.seq")
 
-# For each query word: itself if the user's files contain it, else the most similar word
-# from their vocabulary (trigram similarity >= pg_trgm.similarity_threshold), else null.
+# For each query word: itself if the user's files contain it, else the closest word from
+# their vocabulary (trigram-similar, and within a few edits of what was typed), else null.
 CORRECT_SQL = """
 select t.term,
        coalesce(
          (select l.word from lexemes l where l.owner_id = %(owner)s and l.word = t.term),
          (select l.word from lexemes l
            where l.owner_id = %(owner)s and l.word operator(extensions.%%) t.term
-           order by extensions.similarity(l.word, t.term) desc, l.word
+             and extensions.levenshtein_less_equal(l.word, t.term, t.max_edits) <= t.max_edits
+           order by extensions.levenshtein_less_equal(l.word, t.term, t.max_edits),
+                    extensions.similarity(l.word, t.term) desc, l.word
            limit 1))
-  from (select lower(public.immutable_unaccent(x)) as term, n
+  from (select lower(public.immutable_unaccent(x)) as term, n,
+               1 + length(x) / 4 as max_edits  -- typos are 1-2 edits; nonsense is many more
           from unnest(%(terms)s::text[]) with ordinality as u(x, n)) t
  order by t.n
 """

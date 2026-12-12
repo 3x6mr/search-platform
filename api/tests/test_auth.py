@@ -118,7 +118,7 @@ def test_me_rejects_unsigned_token(client):
 def test_health_is_public(client):
     res = client.get("/health")
     assert res.status_code == 200
-    assert res.json() == {"status": "ok"}
+    assert res.json() == {"status": "ok", "release": "dev"}
 
 
 def test_security_headers_present(client):

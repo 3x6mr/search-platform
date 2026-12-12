@@ -1,0 +1,44 @@
+# Browser test against a running deployment (staging or production). Started by hand or
+# by the deploy pipeline; uses the demo account stored as repository secrets.
+name: End-to-end
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Web app URL, e.g. https://app.example.com
+        required: true
+      api_url:
+        description: API URL, e.g. https://api.example.com
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    env:
+      E2E_BASE_URL: ${{ inputs.base_url }}
+      E2E_API_URL: ${{ inputs.api_url }}
+      E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: web/test-results/

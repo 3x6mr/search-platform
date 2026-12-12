@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     # LibreOffice binary; found automatically when empty.
     soffice_bin: str = ""
 
+    # Operations
+    environment: str = "development"  # development | staging | production
+    release: str = ""  # e.g. the git commit SHA, set by the deploy
+    log_format: str = "text"  # "json" in deployed environments (one JSON object per line)
+    log_level: str = "INFO"
+    # Error tracking: errors are reported to Sentry only when a DSN is set.
+    sentry_dsn: str = ""
+
     @property
     def jwt_issuer(self) -> str:
         return f"{self.supabase_url.rstrip('/')}/auth/v1"
