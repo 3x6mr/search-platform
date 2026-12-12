@@ -10,7 +10,7 @@ from typing import Annotated, Protocol
 
 import boto3
 from botocore.config import Config
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
 
 from app.config import get_settings
 
@@ -123,7 +123,12 @@ def _r2() -> R2Storage:
 
 
 def get_storage() -> Storage:
-    return _r2()
+    try:
+        return _r2()
+    except RuntimeError as exc:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE, "File storage is not configured yet."
+        ) from exc
 
 
 StorageDep = Annotated[Storage, Depends(get_storage)]

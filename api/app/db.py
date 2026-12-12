@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from typing import Annotated
 
 import psycopg
-from fastapi import Depends, Request
+from fastapi import Depends, HTTPException, Request, status
 from psycopg_pool import ConnectionPool
 
 
@@ -21,7 +21,9 @@ def open_pool(database_url: str) -> ConnectionPool:
 
 
 def get_conn(request: Request) -> Iterator[psycopg.Connection]:
-    pool: ConnectionPool = request.app.state.pool
+    pool: ConnectionPool | None = getattr(request.app.state, "pool", None)
+    if pool is None:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Database is not configured.")
     with pool.connection() as conn:  # commits on success, rolls back on error
         yield conn
 
