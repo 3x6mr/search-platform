@@ -1,3 +1,4 @@
+# ruff: noqa: E501, S311  (OOXML literals; test-data randomness, not security)
 """Seed the demo account with 1,000+ generated documents, through the real pipeline.
 
 Files are generated locally (no downloads), uploaded to R2 under the owner's prefix and
@@ -49,17 +50,64 @@ COMMON = (
 ).split()
 
 TOPICS = [
-    "Quarterly Revenue", "Board Minutes", "Clinical Trial", "Supply Chain", "Marketing Plan",
-    "Security Audit", "Hiring Report", "Product Roadmap", "Customer Survey", "Legal Review",
-    "Energy Usage", "Fleet Maintenance", "Research Grant", "Training Manual", "Field Notes",
-    "Budget Forecast", "Incident Report", "Design Review", "Sales Playbook", "Lecture Notes",
-    "Patent Draft", "Water Quality", "Retail Pricing", "Network Upgrade", "Museum Archive",
-    "Climate Study", "Tenant Handbook", "Shipping Manifest", "Policy Brief", "Course Syllabus",
-    "Vendor Contract", "Risk Register", "Annual Report", "Press Release", "Lab Protocol",
-    "Insurance Claim", "Travel Policy", "Data Strategy", "Event Recap", "Grant Proposal",
+    "Quarterly Revenue",
+    "Board Minutes",
+    "Clinical Trial",
+    "Supply Chain",
+    "Marketing Plan",
+    "Security Audit",
+    "Hiring Report",
+    "Product Roadmap",
+    "Customer Survey",
+    "Legal Review",
+    "Energy Usage",
+    "Fleet Maintenance",
+    "Research Grant",
+    "Training Manual",
+    "Field Notes",
+    "Budget Forecast",
+    "Incident Report",
+    "Design Review",
+    "Sales Playbook",
+    "Lecture Notes",
+    "Patent Draft",
+    "Water Quality",
+    "Retail Pricing",
+    "Network Upgrade",
+    "Museum Archive",
+    "Climate Study",
+    "Tenant Handbook",
+    "Shipping Manifest",
+    "Policy Brief",
+    "Course Syllabus",
+    "Vendor Contract",
+    "Risk Register",
+    "Annual Report",
+    "Press Release",
+    "Lab Protocol",
+    "Insurance Claim",
+    "Travel Policy",
+    "Data Strategy",
+    "Event Recap",
+    "Grant Proposal",
 ]
-ACCENTED = ["café", "résumé", "naïve", "São Paulo", "Zürich", "déjà vu", "coöperate", "Málaga",
-            "jalapeño", "Ångström", "façade", "rôle", "entrée", "Kraków", "Besançon"]
+ACCENTED = [
+    "café",
+    "résumé",
+    "naïve",
+    "São Paulo",
+    "Zürich",
+    "déjà vu",
+    "coöperate",
+    "Málaga",
+    "jalapeño",
+    "Ångström",
+    "façade",
+    "rôle",
+    "entrée",
+    "Kraków",
+    "Besançon",
+]
 ARABIC = [
     "تقرير الأداء السنوي للشركة يوضح نمو الإيرادات في المنطقة الشمالية",
     "اجتمعت اللجنة لمراجعة الميزانية ومناقشة الجدول الزمني للمشروع الجديد",
@@ -69,7 +117,9 @@ ARABIC = [
 
 class Corpus:
     def __init__(self, rng: random.Random) -> None:
-        words = [w for w in DICT.read_text().split() if w.isalpha() and w.islower() and 3 <= len(w) <= 12]
+        words = [
+            w for w in DICT.read_text().split() if w.isalpha() and w.islower() and 3 <= len(w) <= 12
+        ]
         rng.shuffle(words)
         self.rng = rng
         self.vocab = words[:40000]
@@ -123,20 +173,28 @@ def make_pdf(c: Corpus, topic: str, title: str) -> bytes:
 
 def make_docx(c: Corpus, topic: str, title: str) -> bytes:
     paras = [title] + [c.paragraph(topic) for _ in range(c.rng.randint(4, 18))]
-    body = "".join(f"<w:p><w:r><w:t xml:space=\"preserve\">{escape(p)}</w:t></w:r></w:p>" for p in paras)
+    body = "".join(
+        f'<w:p><w:r><w:t xml:space="preserve">{escape(p)}</w:t></w:r></w:p>' for p in paras
+    )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml",
-                   '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-                   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-                   '<Default Extension="xml" ContentType="application/xml"/>'
-                   '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
-        z.writestr("_rels/.rels",
-                   '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-                   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
-        z.writestr("word/document.xml",
-                   '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-                   f"<w:body>{body}</w:body></w:document>")
+        z.writestr(
+            "[Content_Types].xml",
+            '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+        )
+        z.writestr(
+            "_rels/.rels",
+            '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+        )
+        z.writestr(
+            "word/document.xml",
+            '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            f"<w:body>{body}</w:body></w:document>",
+        )
     return buf.getvalue()
 
 
@@ -150,8 +208,23 @@ def make_audio(c: Corpus, topic: str) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         aiff, mp3 = Path(tmp) / "a.aiff", Path(tmp) / "a.mp3"
         subprocess.run(["say", "-o", str(aiff), script], check=True)  # noqa: S603, S607
-        subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(aiff),  # noqa: S603, S607
-                        "-ac", "1", "-b:a", "48k", str(mp3)], check=True)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                str(aiff),  # noqa: S603, S607
+                "-ac",
+                "1",
+                "-b:a",
+                "48k",
+                str(mp3),
+            ],
+            check=True,
+        )
         return mp3.read_bytes()
 
 
@@ -167,8 +240,13 @@ TYPES = {
 def plan(args, c: Corpus) -> list[tuple[str, str, str]]:
     """(ext, topic, display name) for every file to create."""
     items = []
-    counts = {"pdf": args.pdf, "docx": args.docx, "txt": args.text // 2, "md": args.text - args.text // 2,
-              "mp3": args.audio}
+    counts = {
+        "pdf": args.pdf,
+        "docx": args.docx,
+        "txt": args.text // 2,
+        "md": args.text - args.text // 2,
+        "mp3": args.audio,
+    }
     for ext, n in counts.items():
         for _ in range(n):
             topic = c.rng.choice(TOPICS)
@@ -240,8 +318,10 @@ def seed(args) -> None:
             cur.executemany(
                 """insert into files (id, owner_id, name, mime, size_bytes, storage_key, kind, status)
                    values (%s, %s, %s, %s, %s, %s, %s, 'queued')""",
-                [(fid, owner, name, TYPES[ext][1], size, key, TYPES[ext][0])
-                 for fid, name, ext, size, key in uploaded],
+                [
+                    (fid, owner, name, TYPES[ext][1], size, key, TYPES[ext][0])
+                    for fid, name, ext, size, key in uploaded
+                ],
             )
             cur.executemany("insert into jobs (file_id) values (%s)", [(u[0],) for u in uploaded])
     manifest += [str(u[0]) for u in uploaded]
@@ -268,7 +348,9 @@ def purge(args) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("--pdf", type=int, default=800)
     p.add_argument("--docx", type=int, default=150)
     p.add_argument("--text", type=int, default=250)

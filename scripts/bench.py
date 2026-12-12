@@ -104,7 +104,16 @@ def make_queries(conn, owner, rng: random.Random) -> list[dict]:
         add("exclusion", f"{rng.choice(common)} -{rng.choice(mid)}")
     for _ in range(10):
         add("type filter", rng.choice(common + mid), kind=rng.choice(["pdf", "doc", "text"]))
-    for q in ["cafe", "resume", "sao paulo", "zurich", "naive", "café résumé", "الميزانية", "تقرير"]:
+    for q in [
+        "cafe",
+        "resume",
+        "sao paulo",
+        "zurich",
+        "naive",
+        "café résumé",
+        "الميزانية",
+        "تقرير",
+    ]:
         add("accents / arabic", q)
     for _ in range(12):
         add("in one file", rng.choice(common), file_id=rng.choice(files))
@@ -142,8 +151,15 @@ def run_db(conn, owner, queries) -> list[dict]:
                 ).fetchone()[0][0]
                 ms += fplan["Planning Time"] + fplan["Execution Time"]
                 rows = fplan["Plan"]["Actual Rows"]
-        out.append({**item, "file_id": str(item.get("file_id") or "") or None,
-                    "ms": round(ms, 2), "rows": rows, "fuzzy": fuzzy})
+        out.append(
+            {
+                **item,
+                "file_id": str(item.get("file_id") or "") or None,
+                "ms": round(ms, 2),
+                "rows": rows,
+                "fuzzy": fuzzy,
+            }
+        )
     return out
 
 
@@ -152,8 +168,9 @@ async def run_http(url: str, token: str, queries, concurrency: int) -> list[dict
 
     sem = asyncio.Semaphore(concurrency)
     out: list[dict] = []
-    async with httpx.AsyncClient(base_url=url, headers={"Authorization": f"Bearer {token}"},
-                                 timeout=30) as client:
+    async with httpx.AsyncClient(
+        base_url=url, headers={"Authorization": f"Bearer {token}"}, timeout=30
+    ) as client:
         await client.get("/search", params={"q": "warmup"})
 
         async def one(item):
@@ -168,9 +185,16 @@ async def run_http(url: str, token: str, queries, concurrency: int) -> list[dict
                 rtt = (time.perf_counter() - t) * 1000
             r.raise_for_status()
             body = r.json()
-            out.append({**item, "file_id": params.get("file_id"), "ms": body["took_ms"],
-                        "client_ms": round(rtt, 1), "rows": sum(len(x["passages"]) for x in body["results"]),
-                        "fuzzy": body["fuzzy"]})
+            out.append(
+                {
+                    **item,
+                    "file_id": params.get("file_id"),
+                    "ms": body["took_ms"],
+                    "client_ms": round(rtt, 1),
+                    "rows": sum(len(x["passages"]) for x in body["results"]),
+                    "fuzzy": body["fuzzy"],
+                }
+            )
 
         await asyncio.gather(*(one(q) for q in queries))
     return out
@@ -188,7 +212,9 @@ def summary(values: list[float]) -> dict:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("--mode", choices=["db", "http"], default="db")
     p.add_argument("--url")
     p.add_argument("--token")
@@ -202,9 +228,13 @@ def main() -> None:
     rng = random.Random(args.seed)
     with psycopg.connect(settings.database_url, prepare_threshold=None, autocommit=True) as conn:
         if args.email:
-            owner = conn.execute("select id from auth.users where email = %s", (args.email,)).fetchone()[0]
+            owner = conn.execute(
+                "select id from auth.users where email = %s", (args.email,)
+            ).fetchone()[0]
         else:
-            owner = conn.execute("select owner_id from files group by 1 order by count(*) desc limit 1").fetchone()[0]
+            owner = conn.execute(
+                "select owner_id from files group by 1 order by count(*) desc limit 1"
+            ).fetchone()[0]
         stats = conn.execute(
             """select (select count(*) from files where owner_id = %(o)s and status = 'ready'),
                       (select count(*) from chunks where owner_id = %(o)s),
@@ -216,8 +246,10 @@ def main() -> None:
         conn.execute("analyze chunks")
         if args.mode == "db":
             for item in queries[:10]:  # warm the cache like a running server
-                conn.execute(s.fts_sql("file_id" in item),
-                             s.build_params(item["q"], owner, item.get("kind"), item.get("file_id"), 20))
+                conn.execute(
+                    s.fts_sql("file_id" in item),
+                    s.build_params(item["q"], owner, item.get("kind"), item.get("file_id"), 20),
+                )
             cold = run_db(conn, owner, queries)
             results = run_db(conn, owner, queries)  # second pass: steady state, warm cache
             cold_summary = summary([r["ms"] for r in cold])
@@ -232,17 +264,23 @@ def main() -> None:
     cats: dict[str, list[float]] = {}
     for r in results:
         cats.setdefault(r["cat"], []).append(r["ms"])
-    print(f"\nCorpus: {stats[0]} ready files, {stats[3]} pages, {stats[1]} passages "
-          f"({stats[2]} in the whole table)")
+    print(
+        f"\nCorpus: {stats[0]} ready files, {stats[3]} pages, {stats[1]} passages "
+        f"({stats[2]} in the whole table)"
+    )
     label = "Postgres planning + execution" if args.mode == "db" else "API time (took_ms)"
     print(f"Mode: {args.mode} · {label} · {len(results)} queries\n")
     print(f"{'category':<18}{'n':>4}{'p50':>9}{'p95':>9}{'max':>9}")
     for cat, vals in cats.items():
         print(f"{cat:<18}{len(vals):>4}{pct(vals, 50):>9.1f}{pct(vals, 95):>9.1f}{max(vals):>9.1f}")
-    print(f"{'ALL (cold pass)':<18}{cold_summary['n']:>4}{cold_summary['p50']:>9.1f}"
-          f"{cold_summary['p95']:>9.1f}{cold_summary['max']:>9.1f}   p99 {cold_summary['p99']:.1f} ms")
-    print(f"{'ALL (warm)':<18}{overall['n']:>4}{overall['p50']:>9.1f}{overall['p95']:>9.1f}{overall['max']:>9.1f}"
-          f"   p99 {overall['p99']:.1f} ms")
+    print(
+        f"{'ALL (cold pass)':<18}{cold_summary['n']:>4}{cold_summary['p50']:>9.1f}"
+        f"{cold_summary['p95']:>9.1f}{cold_summary['max']:>9.1f}   p99 {cold_summary['p99']:.1f} ms"
+    )
+    print(
+        f"{'ALL (warm)':<18}{overall['n']:>4}{overall['p50']:>9.1f}{overall['p95']:>9.1f}{overall['max']:>9.1f}"
+        f"   p99 {overall['p99']:.1f} ms"
+    )
     if args.mode == "http":
         print("client round trip:", summary([r["client_ms"] for r in results]))
     slow = sorted(results, key=lambda r: r["ms"], reverse=True)[:5]
@@ -250,15 +288,21 @@ def main() -> None:
 
     if args.save:
         OUT.parent.mkdir(exist_ok=True)
-        OUT.write_text(json.dumps({
-            "when": datetime.now(UTC).isoformat(timespec="seconds"),
-            "mode": args.mode,
-            "corpus": {"ready_files": stats[0], "pages": stats[3], "passages": stats[1]},
-            "overall_ms": overall,
-            "cold_first_pass_ms": cold_summary,
-            "by_category": {k: summary(v) for k, v in cats.items()},
-            "queries": results,
-        }, indent=1, default=str))
+        OUT.write_text(
+            json.dumps(
+                {
+                    "when": datetime.now(UTC).isoformat(timespec="seconds"),
+                    "mode": args.mode,
+                    "corpus": {"ready_files": stats[0], "pages": stats[3], "passages": stats[1]},
+                    "overall_ms": overall,
+                    "cold_first_pass_ms": cold_summary,
+                    "by_category": {k: summary(v) for k, v in cats.items()},
+                    "queries": results,
+                },
+                indent=1,
+                default=str,
+            )
+        )
         print(f"saved {OUT}")
 
 
