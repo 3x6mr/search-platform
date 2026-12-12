@@ -116,7 +116,12 @@ export function SearchView() {
           <>
             {passageCount} {passageCount === 1 ? "passage" : "passages"} in {results.length}{" "}
             {results.length === 1 ? "file" : "files"} · {data!.took_ms} ms
-            {data!.fuzzy && " · no exact match, showing similar words"}
+            {data!.corrected && (
+              <>
+                {" · showing results for "}
+                <span className="font-medium text-foreground">{data!.corrected}</span>
+              </>
+            )}
           </>
         )}
       </div>
@@ -147,7 +152,7 @@ export function SearchView() {
               {r.passages.map((p) => (
                 <li key={p.chunk_id}>
                   <Link
-                    href={passageHref(r.file.id, p, urlQ)}
+                    href={passageHref(r.file.id, p, data?.corrected ?? urlQ)}
                     className="flex gap-4 px-4 py-3 text-sm transition-colors hover:bg-border/40 focus-visible:bg-border/40 focus-visible:outline-none"
                   >
                     <span className="w-16 shrink-0 pt-px text-xs font-medium text-muted tabular-nums">

@@ -12,7 +12,13 @@ export type Passage = {
 
 export type SearchResult = { file: { id: string; name: string; kind: Kind }; passages: Passage[] };
 
-export type SearchResponse = { query: string; fuzzy: boolean; took_ms: number; results: SearchResult[] };
+export type SearchResponse = {
+  query: string;
+  fuzzy: boolean;
+  corrected: string | null;
+  took_ms: number;
+  results: SearchResult[];
+};
 
 export type FileDetail = {
   id: string;

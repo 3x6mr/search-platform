@@ -106,13 +106,26 @@ def test_type_filter(make_client, add):
     assert [r["file"]["name"] for r in results] == ["b.md"]
 
 
-def test_typo_falls_back_to_similar_words(make_client, add):
+def test_typo_is_corrected_from_the_users_own_words(make_client, add):
     add(USER_A, "a.pdf", [(3, "Full text search engines rank documents.")])
-    body = search(make_client(), q="serch")
-    assert body["fuzzy"] is True
+    body = search(make_client(), q="serch engnes")
+    assert body["fuzzy"] is True and body["corrected"] == "search engines"
     (result,) = body["results"]
     assert result["passages"][0]["page"] == 3
-    assert hits(result["passages"][0]) == ["search"]
+    assert hits(result["passages"][0]) == ["search", "engines"]
+
+
+def test_typo_correction_never_uses_another_users_words(make_client, add):
+    add(USER_B, "secret.pdf", [(1, "confidential merger codename halcyon")])
+    add(USER_A, "mine.pdf", [(1, "ordinary words only")])
+    body = search(make_client(USER_A), q="halcyn")
+    assert body["results"] == [] and body["corrected"] is None
+
+
+def test_correct_words_are_not_changed(make_client, add):
+    add(USER_A, "a.pdf", [(1, "alpha beta")])
+    body = search(make_client(), q="alpha gamma")  # gamma is nowhere: no rewrite to junk
+    assert body["results"] == [] and body["fuzzy"] is False
 
 
 def test_markup_in_documents_is_returned_as_plain_text(make_client, add):

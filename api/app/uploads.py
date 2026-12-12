@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from app.auth import UserDep
 from app.db import ConnDep
+from app.ratelimit import UPLOADS, limit
 from app.storage import StorageDep
 
 MAX_BYTES = 50 * 1024 * 1024
@@ -90,7 +91,7 @@ def too_large() -> HTTPException:
     return HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, "Files can be at most 50 MB.")
 
 
-@router.post("/init", status_code=status.HTTP_201_CREATED)
+@router.post("/init", status_code=status.HTTP_201_CREATED, dependencies=[limit(UPLOADS)])
 def init_upload(
     body: InitRequest, user: UserDep, conn: ConnDep, storage: StorageDep
 ) -> InitResponse:

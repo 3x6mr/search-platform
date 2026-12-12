@@ -25,3 +25,7 @@ next-env.d.ts
 
 # end-to-end test fixtures
 web/public/e2e-*
+scripts/.seed-manifest.json
+web/test-results/
+web/playwright-report/
+web/.env.e2e

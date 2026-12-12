@@ -146,3 +146,11 @@ def make_client(database, storage):
         return TestClient(app)
 
     return factory
+
+
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits():
+    from app import ratelimit
+
+    for bucket in (ratelimit.SEARCH, ratelimit.UPLOADS):
+        bucket._state = {}
