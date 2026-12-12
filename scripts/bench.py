@@ -1,3 +1,4 @@
+# ruff: noqa: E501, S311  (report formatting; query sampling is not security-relevant)
 """Search benchmark: 200 realistic queries -> p50 / p95 / p99.
 
 Queries are sampled from the indexed passages themselves (single words, word pairs,

@@ -1,4 +1,4 @@
-# ruff: noqa: E501, S311  (OOXML literals; test-data randomness, not security)
+# ruff: noqa: E501, S311, S603, S607  (OOXML literals, test-data randomness, fixed say/ffmpeg commands)
 """Seed the demo account with 1,000+ generated documents, through the real pipeline.
 
 Files are generated locally (no downloads), uploaded to R2 under the owner's prefix and
