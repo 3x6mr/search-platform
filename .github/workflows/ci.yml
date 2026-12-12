@@ -83,3 +83,18 @@ jobs:
       - run: npm run build
       - name: Known vulnerabilities in production dependencies
         run: npm audit --omit=dev --audit-level=high
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: docker build -f infra/Dockerfile -t search-platform .
+      - name: Smoke test (non-root, tools present, app imports)
+        run: |
+          docker run --rm search-platform sh -c '
+            test "$(id -u)" != "0" &&
+            ffmpeg -version >/dev/null && tesseract --version >/dev/null &&
+            soffice --version && python -c "import app.main, app.worker, app.migrate"'

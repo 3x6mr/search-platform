@@ -128,7 +128,8 @@ def main() -> None:
     p.add_argument("--status", action="store_true")
     p.add_argument("--baseline", metavar="VERSION")
     args = p.parse_args()
-    url = get_settings().database_url
+    settings = get_settings()
+    url = settings.migrate_database_url or settings.database_url
     if not url:
         sys.exit("DATABASE_URL is not set.")
     try:

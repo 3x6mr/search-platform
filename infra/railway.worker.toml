@@ -1,0 +1,11 @@
+# Railway service "worker" (set this file as the service's config path).
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "infra/Dockerfile"
+watchPatterns = ["api/**", "infra/**"]
+
+[deploy]
+startCommand = "python -m app.worker"
+restartPolicyType = "ALWAYS"
+# Give a job in progress time to finish on redeploy (the worker stops after the current job).
+drainingSeconds = 120

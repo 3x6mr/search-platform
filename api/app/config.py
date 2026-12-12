@@ -15,6 +15,9 @@ class Settings(BaseSettings):
 
     # Postgres: use Supabase's pooler (Supavisor) connection string.
     database_url: str = ""
+    # Migrations need a session (not transaction-pooled) connection for their advisory lock:
+    # Supabase's "Session pooler" URL. Falls back to DATABASE_URL.
+    migrate_database_url: str = ""
 
     # Cloudflare R2 (S3-compatible). Token must be scoped to this one bucket.
     r2_account_id: str = ""

@@ -1,0 +1,13 @@
+# Railway service "api" (set this file as the service's config path).
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "infra/Dockerfile"
+watchPatterns = ["api/**", "infra/**"]
+
+[deploy]
+# Database changes are applied before the new version starts; a failure stops the deploy.
+preDeployCommand = ["python -m app.migrate"]
+healthcheckPath = "/health/ready"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
