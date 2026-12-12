@@ -1,13 +1,20 @@
 """One-time R2 bucket setup: browser CORS for direct uploads + cleanup of abandoned uploads.
 
+Needs a token with Admin Read & Write (the app's own token is Object Read & Write
+only, which can't change bucket settings). Or set the same rules in the dashboard:
+R2 -> bucket -> Settings -> CORS Policy / Object lifecycle rules.
+
 Run from api/ so it uses the API's settings and dependencies:
     cd api && uv run python ../scripts/r2_setup.py https://your-app.vercel.app http://localhost:3000
 """
 
 import sys
+from pathlib import Path
 
-from app.config import get_settings
-from app.storage import R2Storage
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "api"))
+
+from app.config import get_settings  # noqa: E402
+from app.storage import R2Storage  # noqa: E402
 
 
 def main(origins: list[str]) -> None:
