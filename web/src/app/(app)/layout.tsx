@@ -11,7 +11,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <div className="flex items-center gap-6">
             <span className="font-semibold tracking-tight">Search Platform</span>
-            <AppNav />
+            <Suspense fallback={<div className="h-8 w-36" />}>
+              <AppNav />
+            </Suspense>
           </div>
           <Suspense fallback={<div className="h-4 w-48 animate-pulse rounded bg-border" />}>
             <UserMenu />

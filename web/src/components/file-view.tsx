@@ -6,6 +6,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { TextViewer } from "@/components/text-viewer";
 import { api } from "@/lib/browser-api";
+import { queryTerms } from "@/lib/highlight";
 import type { ChunkLocation, FileDetail, Passage, SearchResponse } from "@/lib/types";
 
 // pdf.js needs the browser (canvas, workers): never render it on the server.
@@ -61,6 +62,7 @@ export function FileView() {
     };
   }, [chunkId, id]);
 
+  const terms = useMemo(() => queryTerms(q), [q]);
   const index = useMemo(() => matches.findIndex((m) => String(m.chunk_id) === chunkId), [matches, chunkId]);
   const activeLocation = location && String(location.id) === chunkId ? location : null;
 
@@ -89,7 +91,7 @@ export function FileView() {
         <div className="min-w-0">
           {q && (
             <Link href={`/search?${new URLSearchParams({ q })}`} className="text-xs text-muted hover:underline">
-              ← Results for “{q}”
+              ← Results for {q.includes('"') ? q : `“${q}”`}
             </Link>
           )}
           <h1 className="truncate text-lg font-semibold tracking-tight">{file.name}</h1>
@@ -120,6 +122,7 @@ export function FileView() {
           url={file.url}
           page={activeLocation?.page ?? pageParam}
           highlight={activeLocation?.bbox ?? []}
+          terms={terms}
           onPageChange={(page) => go({ page, chunk: null })}
         />
       )}

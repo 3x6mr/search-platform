@@ -35,3 +35,11 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Matching words inside the PDF text layer (the layer's own text is transparent). */
+.react-pdf__Page__textContent mark {
+  background: rgb(250 204 21 / 0.6);
+  color: transparent;
+  border-radius: 2px;
+  padding: 1px 0;
+}
