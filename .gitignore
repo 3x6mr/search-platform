@@ -22,3 +22,6 @@ node_modules/
 out/
 *.tsbuildinfo
 next-env.d.ts
+
+# end-to-end test fixtures
+web/public/e2e-*

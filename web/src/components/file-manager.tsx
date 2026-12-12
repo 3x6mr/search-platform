@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, browserTransport, localResumeStore } from "@/lib/browser-api";
 import { uploadFile } from "@/lib/upload/engine";
@@ -81,6 +82,17 @@ export function FileManager() {
     },
     [refresh],
   );
+
+  async function remove(f: FileRow) {
+    if (!window.confirm(`Delete “${f.name}”? This removes the file and its search results.`)) return;
+    setFiles((fs) => fs?.filter((x) => x.id !== f.id) ?? fs);
+    try {
+      await api(`/files/${f.id}`, { method: "DELETE" });
+    } catch (e) {
+      setListError(e instanceof Error ? e.message : "Could not delete the file.");
+    }
+    refresh();
+  }
 
   function addFiles(list: FileList | null) {
     if (!list) return;
@@ -184,13 +196,28 @@ export function FileManager() {
             {files.map((f) => (
               <li key={f.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{f.name}</p>
+                  {f.status === "ready" ? (
+                    <Link href={`/files/${f.id}`} className="block truncate font-medium hover:underline">
+                      {f.name}
+                    </Link>
+                  ) : (
+                    <p className="truncate font-medium">{f.name}</p>
+                  )}
                   <p className="text-xs text-muted">
                     {f.kind.toUpperCase()} · {formatBytes(f.size_bytes)}
                     {f.error ? ` · ${f.error}` : ""}
                   </p>
                 </div>
-                <StatusChip status={f.status} />
+                <div className="flex shrink-0 items-center gap-3">
+                  <StatusChip status={f.status} />
+                  <button
+                    onClick={() => remove(f)}
+                    className="text-xs text-muted hover:text-danger"
+                    aria-label={`Delete ${f.name}`}
+                  >
+                    Delete
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AppNav } from "@/components/app-nav";
 import { requireUser } from "@/lib/auth";
 
 // The header shell is static and renders instantly; anything that reads the
@@ -8,7 +9,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="flex flex-1 flex-col">
       <header className="border-b border-border">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-          <span className="font-semibold tracking-tight">Search Platform</span>
+          <div className="flex items-center gap-6">
+            <span className="font-semibold tracking-tight">Search Platform</span>
+            <AppNav />
+          </div>
           <Suspense fallback={<div className="h-4 w-48 animate-pulse rounded bg-border" />}>
             <UserMenu />
           </Suspense>
@@ -27,7 +31,7 @@ async function UserMenu() {
   const user = await requireUser();
   return (
     <div className="flex items-center gap-4 text-sm">
-      <span className="text-muted">{user.email}</span>
+      <span className="hidden text-muted sm:inline">{user.email}</span>
       <form action="/auth/signout" method="post">
         <button type="submit" className="font-medium hover:underline">
           Sign out
