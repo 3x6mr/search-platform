@@ -125,3 +125,13 @@ def test_security_headers_present(client):
     res = client.get("/health")
     assert res.headers["X-Content-Type-Options"] == "nosniff"
     assert res.headers["X-Frame-Options"] == "DENY"
+
+
+def test_real_verifier_wiring_returns_401_not_500():
+    """Uses the real get_verifier (no override), so the dependency wiring itself is exercised."""
+    settings = Settings(supabase_url=SUPABASE_URL, web_origin="http://localhost:3000")
+    app = create_app(settings)
+    app.dependency_overrides[get_settings] = lambda: settings
+    real = TestClient(app, raise_server_exceptions=False)
+    assert real.get("/me").status_code == 401
+    assert real.get("/me", headers=auth("abc.def.ghi")).status_code == 401

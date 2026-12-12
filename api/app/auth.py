@@ -1,7 +1,6 @@
 """Verifies Supabase access tokens (asymmetric JWT signing keys, checked against the JWKS)."""
 
 from dataclasses import dataclass
-from functools import lru_cache
 from typing import Annotated
 from uuid import UUID
 
@@ -50,13 +49,15 @@ class TokenVerifier:
             ) from exc
 
 
-@lru_cache
-def _verifier_for(settings: Settings) -> TokenVerifier:
-    return TokenVerifier(settings)
+_verifiers: dict[tuple[str, str], TokenVerifier] = {}
 
 
 def get_verifier(settings: Annotated[Settings, Depends(get_settings)]) -> TokenVerifier:
-    return _verifier_for(settings)
+    # One verifier per issuer/audience, so its JWKS key cache survives across requests.
+    key = (settings.jwks_url, settings.jwt_audience)
+    if key not in _verifiers:
+        _verifiers[key] = TokenVerifier(settings)
+    return _verifiers[key]
 
 
 def get_current_user(
