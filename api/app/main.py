@@ -9,6 +9,7 @@ from app.auth import UserDep
 from app.config import Settings, get_settings
 from app.db import open_pool
 from app.files import router as files_router
+from app.search import router as search_router
 from app.uploads import router as uploads_router
 
 
@@ -52,4 +53,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(uploads_router)
     app.include_router(files_router)
+    app.include_router(search_router)
     return app
