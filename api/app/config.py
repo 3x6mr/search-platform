@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -36,7 +37,8 @@ class Settings(BaseSettings):
 
     # Operations
     environment: str = "development"  # development | staging | production
-    release: str = ""  # e.g. the git commit SHA, set by the deploy
+    # The deployed git commit; Railway provides RAILWAY_GIT_COMMIT_SHA automatically.
+    release: str = Field("", validation_alias=AliasChoices("RELEASE", "RAILWAY_GIT_COMMIT_SHA"))
     log_format: str = "text"  # "json" in deployed environments (one JSON object per line)
     log_level: str = "INFO"
     # Error tracking: errors are reported to Sentry only when a DSN is set.
