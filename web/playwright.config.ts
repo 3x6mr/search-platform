@@ -1,7 +1,11 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
+// Demo-account sign-in for the end-to-end test lives in web/.env.e2e (gitignored).
+if (existsSync(".env.e2e")) process.loadEnvFile(".env.e2e");
+
 // Runs against an app that is already up (web + API + worker), locally or deployed:
-//   E2E_BASE_URL=http://localhost:3000 E2E_EMAIL=… E2E_PASSWORD=… npm run e2e
+//   npm run e2e   (reads E2E_EMAIL / E2E_PASSWORD from .env.e2e, or the environment)
 export default defineConfig({
   testDir: "./e2e",
   timeout: 180_000,
