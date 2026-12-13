@@ -11,6 +11,13 @@ updates:
     schedule: { interval: weekly }
     groups:
       npm-minor: { update-types: [minor, patch] }
+    # Stay on majors that match the toolchain: Node 24 runtime, and the TypeScript
+    # major that typescript-eslint (via eslint-config-next) supports.
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
