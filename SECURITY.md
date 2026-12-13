@@ -10,6 +10,7 @@ public issue. Expect an acknowledgement within 3 days.
 | Area | Measure |
 |---|---|
 | Authentication | Supabase Auth; the API verifies JWT signatures against Supabase's JWKS (issuer, audience, expiry). Sign-in is rate-limited per IP and per email, with one message for wrong email or password. |
+| Sign-up | Open sign-up with email and password (8–72 characters). At most 3 new accounts per IP per hour, plus Supabase's own limits; each account may store up to 500 MB (`USER_STORAGE_LIMIT_MB`), so an open sign-up can't run up storage costs. |
 | Isolation | Every query filters by the user's id; Row Level Security is enabled on every table as a second wall. Tested with two accounts. |
 | Storage | Private R2 bucket; browsers get presigned URLs for one object only, valid 5 min (download) / 15 min (upload part). The R2 token is limited to this bucket. |
 | Uploads | Extension allow-list, 50 MB limit checked on the real stored size, file type verified from its first bytes before processing. |

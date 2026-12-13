@@ -89,6 +89,22 @@ def test_init_accepts_exactly_50mb(make_client):
     assert len(res.json()["parts"]) == 7  # ceil(50 / 8)
 
 
+def test_init_refuses_upload_past_the_storage_limit(make_client, db):
+    # 10 files of 49 MB already stored: 490 MB of the 500 MB allowance.
+    for i in range(10):
+        db.execute(
+            """insert into files (owner_id, name, mime, size_bytes, storage_key, kind, status)
+               values (%s, %s, 'application/pdf', %s, %s, 'pdf', 'ready')""",
+            (USER_A.id, f"big-{i}.pdf", 49 * MB, f"users/{USER_A.id}/big-{i}"),
+        )
+    db.commit()
+    res = init(make_client(), size=20 * MB)
+    assert res.status_code == 413
+    assert "490 MB of your 500 MB" in res.json()["detail"]
+    assert init(make_client(), size=10 * MB).status_code == 201  # still fits
+    assert init(make_client(USER_B), size=50 * MB).status_code == 201  # others unaffected
+
+
 def test_init_rejects_empty_file(make_client):
     assert init(make_client(), size=0).status_code == 422
 

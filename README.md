@@ -24,6 +24,8 @@ second**.
   ignored, typo correction ("quartrly" → "quarterly"), highlighted snippets.
 - **Viewers** that open where the match is, with Prev/Next through every match; video transcript
   that follows playback and seeks on click.
+- **Create an account** in seconds (email and password), or use the demo login above. Each
+  account gets 500 MB of storage.
 - **Private by design:** each user sees only their own files (checked in every query and by
   database Row Level Security); files are served through short-lived signed links.
 

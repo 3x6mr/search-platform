@@ -14,10 +14,11 @@ import unicodedata
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Response, status
 from pydantic import BaseModel, Field
 
 from app.auth import UserDep
+from app.config import Settings, get_settings
 from app.db import ConnDep
 from app.ratelimit import UPLOADS, limit
 from app.storage import StorageDep
@@ -91,9 +92,26 @@ def too_large() -> HTTPException:
     return HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, "Files can be at most 50 MB.")
 
 
+def check_storage_quota(conn, owner_id, new_bytes: int, limit_mb: int) -> None:
+    """Refuse an upload that would take the account past its storage limit."""
+    (used,) = conn.execute(
+        "select coalesce(sum(size_bytes), 0) from files where owner_id = %s", (owner_id,)
+    ).fetchone()
+    if used + new_bytes > limit_mb * 1024 * 1024:
+        used_mb = used / (1024 * 1024)
+        raise HTTPException(
+            status.HTTP_413_CONTENT_TOO_LARGE,
+            f"You've used {used_mb:.0f} MB of your {limit_mb} MB. Delete files to upload more.",
+        )
+
+
 @router.post("/init", status_code=status.HTTP_201_CREATED, dependencies=[limit(UPLOADS)])
 def init_upload(
-    body: InitRequest, user: UserDep, conn: ConnDep, storage: StorageDep
+    body: InitRequest,
+    user: UserDep,
+    conn: ConnDep,
+    storage: StorageDep,
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> InitResponse:
     name = clean_name(body.name)
     ext = name.rpartition(".")[2].lower() if "." in name else ""
@@ -104,6 +122,7 @@ def init_upload(
         )
     if body.size > MAX_BYTES:
         raise too_large()
+    check_storage_quota(conn, user.id, body.size, settings.user_storage_limit_mb)
 
     kind, content_type = ALLOWED[ext]
     file_id = uuid.uuid4()

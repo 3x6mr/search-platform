@@ -71,6 +71,7 @@ where the answer is.
 
 | Area | What I did |
 |---|---|
+| **Sign-up** | Anyone can create an account with an email and password (8–72 characters). New accounts are limited to 3 per IP per hour, and each account can store at most 500 MB, so an open sign-up can't be used to run up storage costs. |
 | **Sign-in** | Supabase Auth. The API checks each token's signature against Supabase's public keys (JWKS), plus its issuer, audience and expiry. Failed sign-ins are limited per IP and per email. A wrong email and a wrong password get the same message, so accounts can't be probed. |
 | **Each user's data stays theirs** | Every query filters by the signed-in user's id. Row Level Security is enabled on every table as a second wall. Tests check that user B can never see user A's files. |
 | **Private file storage** | The R2 bucket is private. The browser only ever gets a presigned link for one file: 5 minutes to view, 15 minutes per upload part. The app's storage key can only read and write objects in this one bucket; it can't change bucket settings. |
@@ -133,7 +134,8 @@ the biggest improvement users would notice.
    scaling on queue length.
 4. **Shared rate limits (Redis)** once the API runs on more than one machine. Today the limits are
    kept in memory, which is correct for a single instance.
-5. **Account safety:** turn on leaked-password protection, and offer optional two-factor
-   sign-in.
+5. **Account safety:** confirm new accounts by email (this needs an email sender, since Supabase's
+   built-in one only reaches the project team), add "forgot password", turn on leaked-password
+   protection, and offer optional two-factor sign-in.
 6. **Right-to-left layout** for Arabic. Arabic text is already searchable (OCR and search work);
    the interface just doesn't mirror yet.

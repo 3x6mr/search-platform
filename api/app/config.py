@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     release: str = Field("", validation_alias=AliasChoices("RELEASE", "RAILWAY_GIT_COMMIT_SHA"))
     log_format: str = "text"  # "json" in deployed environments (one JSON object per line)
     log_level: str = "INFO"
+    # Most storage one account may use (all its files together). Change without a release.
+    user_storage_limit_mb: int = 500
     # Error tracking: errors are reported to Sentry only when a DSN is set.
     sentry_dsn: str = ""
 
