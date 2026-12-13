@@ -59,7 +59,7 @@ Worker (api/app/worker.py) ── claims jobs ── extracts ── writes ─�
 | Concern | Now (≈1k files) | Next step | At 1M files |
 |---|---|---|---|
 | API | 1 instance | More instances behind a load balancer (stateless); move rate limits to Redis | Autoscale on CPU/latency |
-| Processing | 1 worker | More workers (jobs are claimed safely in parallel) | Separate queues per kind so long videos never delay documents; autoscale on queue depth |
+| Processing | 1 worker (Railway) | More workers (jobs are claimed safely in parallel) | Separate queues per kind so long videos never delay documents; autoscale on queue depth |
 | Search | Postgres FTS + GIN, p95 48 ms | Read replica for search | Partition `chunks` by owner hash; or move search to a dedicated engine; pgvector for semantic search |
 | Storage | R2, direct from browser | — | Same (R2 has no egress fees) |
 | DB connections | Pool of 10 per process | Supabase transaction pooler | Same |
