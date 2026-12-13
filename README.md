@@ -5,7 +5,7 @@ file **at the exact passage** (page with the words highlighted) or plays the vid
 second**.
 
 **Live:** https://search-platform-blond.vercel.app
-**Test login:** provided with the submission
+**Test login:** `demo@example.com` / `Demo-Iq1PsyPfrlvlsc` (a shared demo account with 1,216 sample files: PDFs, Word, text, video and audio)
 **Technical note:** [docs/TECHNICAL-NOTE.md](docs/TECHNICAL-NOTE.md): storage, processing, search, scaling to 1M files, cost
 
 | Search | Opens at the passage | Video at the second |

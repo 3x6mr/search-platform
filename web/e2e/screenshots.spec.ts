@@ -9,6 +9,7 @@ const out = (name: string) => `../docs/screenshots/${name}.png`;
 
 // Keep the account's real address out of published images.
 async function shot(page: import("@playwright/test").Page, name: string) {
+  await page.waitForLoadState("networkidle");
   await page.evaluate(() => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
