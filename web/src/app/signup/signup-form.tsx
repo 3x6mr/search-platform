@@ -24,22 +24,25 @@ export function SignupForm() {
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium">
-        Password
-        <input
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          maxLength={72}
-          aria-describedby="password-hint"
-          className={field}
-        />
-        <span id="password-hint" className="text-xs font-normal text-muted">
+      <div className="flex flex-col gap-1.5">
+        <label className="flex flex-col gap-1.5 text-sm font-medium">
+          Password
+          <input
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={8}
+            maxLength={72}
+            aria-describedby="password-hint"
+            className={field}
+          />
+        </label>
+        {/* Outside the label, so the field's name is just "Password"; linked as its description. */}
+        <span id="password-hint" className="text-xs text-muted">
           At least 8 characters.
         </span>
-      </label>
+      </div>
 
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Confirm password
