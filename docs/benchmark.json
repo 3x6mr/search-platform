@@ -1,6 +1,6 @@
 {
- "when": "2026-12-12T22:15:59+00:00",
- "mode": "db",
+ "when": "2026-12-13T00:54:31+00:00",
+ "mode": "http",
  "corpus": {
   "ready_files": 1216,
   "pages": 4494,
@@ -8,100 +8,100 @@
  },
  "overall_ms": {
   "n": 200,
-  "p50": 9.8,
-  "p95": 48.1,
-  "p99": 80.3,
-  "max": 94.5,
-  "mean": 15.9
+  "p50": 20.0,
+  "p95": 56.3,
+  "p99": 93.4,
+  "max": 874,
+  "mean": 31.3
  },
  "cold_first_pass_ms": {
   "n": 200,
-  "p50": 10.2,
-  "p95": 48.7,
-  "p99": 77.4,
-  "max": 102.8,
-  "mean": 16.5
+  "p50": 21.0,
+  "p95": 65.3,
+  "p99": 129.1,
+  "max": 155,
+  "mean": 29.8
  },
  "by_category": {
   "common word": {
    "n": 40,
-   "p50": 33.1,
-   "p95": 80.3,
-   "p99": 89.4,
-   "max": 94.5,
-   "mean": 41.2
+   "p50": 44.0,
+   "p95": 94.9,
+   "p99": 584.6,
+   "max": 874,
+   "mean": 72.4
   },
   "mid word": {
    "n": 30,
-   "p50": 12.4,
-   "p95": 21.3,
-   "p99": 25.2,
-   "max": 26.0,
-   "mean": 13.3
+   "p50": 23.0,
+   "p95": 30.7,
+   "p99": 33.4,
+   "max": 34,
+   "mean": 23.2
   },
   "rare word": {
    "n": 20,
-   "p50": 2.4,
-   "p95": 8.2,
-   "p99": 8.5,
-   "max": 8.6,
-   "mean": 3.1
+   "p50": 11.0,
+   "p95": 20.0,
+   "p99": 20.0,
+   "max": 20,
+   "mean": 12.4
   },
   "two words": {
    "n": 30,
-   "p50": 2.2,
-   "p95": 10.0,
-   "p99": 18.8,
-   "max": 22.2,
-   "mean": 4.2
+   "p50": 16.0,
+   "p95": 24.1,
+   "p99": 30.7,
+   "max": 33,
+   "mean": 16.1
   },
   "quoted phrase": {
    "n": 25,
-   "p50": 2.2,
-   "p95": 9.9,
-   "p99": 20.5,
-   "max": 23.9,
-   "mean": 3.8
+   "p50": 10.0,
+   "p95": 31.6,
+   "p99": 38.0,
+   "max": 39,
+   "mean": 13.0
   },
   "typo (fuzzy)": {
    "n": 15,
-   "p50": 14.6,
-   "p95": 21.2,
-   "p99": 22.9,
-   "max": 23.3,
-   "mean": 14.6
+   "p50": 38.0,
+   "p95": 45.3,
+   "p99": 45.9,
+   "max": 46,
+   "mean": 37.6
   },
   "exclusion": {
    "n": 10,
-   "p50": 42.9,
-   "p95": 63.4,
-   "p99": 64.0,
-   "max": 64.2,
-   "mean": 46.6
+   "p50": 54.5,
+   "p95": 75.0,
+   "p99": 75.0,
+   "max": 75,
+   "mean": 57.7
   },
   "type filter": {
    "n": 10,
-   "p50": 5.0,
-   "p95": 22.4,
-   "p99": 29.2,
-   "max": 30.9,
-   "mean": 8.2
+   "p50": 15.0,
+   "p95": 33.7,
+   "p99": 41.9,
+   "max": 44,
+   "mean": 18.2
   },
   "accents / arabic": {
    "n": 8,
-   "p50": 9.9,
-   "p95": 13.9,
-   "p99": 15.4,
-   "max": 15.8,
-   "mean": 8.1
+   "p50": 19.0,
+   "p95": 24.0,
+   "p99": 24.8,
+   "max": 25,
+   "mean": 18.0
   },
   "in one file": {
    "n": 12,
-   "p50": 1.3,
-   "p95": 1.7,
-   "p99": 1.8,
-   "max": 1.9,
-   "mean": 1.3
+   "p50": 10.0,
+   "p95": 19.9,
+   "p99": 20.8,
+   "max": 21,
+   "mean": 11.6
   }
  },
  "queries": [
@@ -109,775 +109,206 @@
    "cat": "common word",
    "q": "dashee",
    "file_id": null,
-   "ms": 74.86,
-   "rows": 60,
+   "ms": 82,
+   "client_ms": 291.5,
+   "rows": 25,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "through",
    "file_id": null,
-   "ms": 32.54,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "well",
-   "file_id": null,
-   "ms": 32.05,
-   "rows": 60,
+   "ms": 41,
+   "client_ms": 524.7,
+   "rows": 28,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "coarseness",
    "file_id": null,
-   "ms": 33.64,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "over",
-   "file_id": null,
-   "ms": 32.12,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "raceme",
-   "file_id": null,
-   "ms": 41.31,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "through",
-   "file_id": null,
-   "ms": 36.32,
-   "rows": 60,
+   "ms": 47,
+   "client_ms": 254.6,
+   "rows": 24,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "mastodontine",
    "file_id": null,
-   "ms": 57.18,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "said",
-   "file_id": null,
-   "ms": 31.62,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "through",
-   "file_id": null,
-   "ms": 31.89,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "only",
-   "file_id": null,
-   "ms": 31.76,
-   "rows": 60,
+   "ms": 55,
+   "client_ms": 277.9,
+   "rows": 30,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "than",
    "file_id": null,
-   "ms": 34.6,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "unsifted",
-   "file_id": null,
-   "ms": 53.32,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "between",
-   "file_id": null,
-   "ms": 38.47,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "sulphohaloid",
-   "file_id": null,
-   "ms": 35.53,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "zoodendrium",
-   "file_id": null,
-   "ms": 73.29,
-   "rows": 60,
+   "ms": 41,
+   "client_ms": 254.0,
+   "rows": 30,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "dashee",
    "file_id": null,
-   "ms": 80.26,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "unsifted",
-   "file_id": null,
-   "ms": 56.17,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "come",
-   "file_id": null,
-   "ms": 36.92,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "over",
-   "file_id": null,
-   "ms": 37.28,
-   "rows": 60,
+   "ms": 83,
+   "client_ms": 299.8,
+   "rows": 25,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "from",
    "file_id": null,
-   "ms": 32.97,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "then",
-   "file_id": null,
-   "ms": 32.12,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "dashee",
-   "file_id": null,
-   "ms": 81.42,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "life",
-   "file_id": null,
-   "ms": 32.11,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "time",
-   "file_id": null,
-   "ms": 32.8,
-   "rows": 60,
+   "ms": 41,
+   "client_ms": 290.2,
+   "rows": 25,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "linelet",
    "file_id": null,
-   "ms": 32.15,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "year",
-   "file_id": null,
-   "ms": 32.5,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "here",
-   "file_id": null,
-   "ms": 31.48,
-   "rows": 60,
+   "ms": 41,
+   "client_ms": 261.2,
+   "rows": 27,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "than",
    "file_id": null,
-   "ms": 32.35,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "most",
-   "file_id": null,
-   "ms": 32.29,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "over",
-   "file_id": null,
-   "ms": 32.18,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "made",
-   "file_id": null,
-   "ms": 32.69,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "between",
-   "file_id": null,
-   "ms": 31.97,
-   "rows": 60,
+   "ms": 43,
+   "client_ms": 323.0,
+   "rows": 30,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "well",
    "file_id": null,
-   "ms": 34.4,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "much",
-   "file_id": null,
-   "ms": 36.15,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "before",
-   "file_id": null,
-   "ms": 33.15,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "obscenely",
-   "file_id": null,
-   "ms": 94.54,
-   "rows": 60,
+   "ms": 43,
+   "client_ms": 328.1,
+   "rows": 37,
    "fuzzy": false
   },
   {
    "cat": "common word",
    "q": "last",
    "file_id": null,
-   "ms": 31.56,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "much",
-   "file_id": null,
-   "ms": 33.91,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "common word",
-   "q": "about",
-   "file_id": null,
-   "ms": 32.28,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "revivalize",
-   "file_id": null,
-   "ms": 10.9,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "forestral",
-   "file_id": null,
-   "ms": 12.43,
-   "rows": 60,
+   "ms": 44,
+   "client_ms": 324.9,
+   "rows": 27,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "overshine",
    "file_id": null,
-   "ms": 12.37,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "unawakening",
-   "file_id": null,
-   "ms": 13.19,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "charismatic",
-   "file_id": null,
-   "ms": 14.4,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "goosish",
-   "file_id": null,
-   "ms": 10.57,
-   "rows": 60,
+   "ms": 19,
+   "client_ms": 238.8,
+   "rows": 57,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "endoconidium",
    "file_id": null,
-   "ms": 14.18,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "corupay",
-   "file_id": null,
-   "ms": 16.26,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "isoeugenol",
-   "file_id": null,
-   "ms": 9.79,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "report",
-   "file_id": null,
-   "ms": 14.06,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "sialid",
-   "file_id": null,
-   "ms": 9.87,
-   "rows": 60,
+   "ms": 23,
+   "client_ms": 227.6,
+   "rows": 29,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "encash",
    "file_id": null,
-   "ms": 9.15,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "splitfruit",
-   "file_id": null,
-   "ms": 10.02,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "goodwife",
-   "file_id": null,
-   "ms": 23.34,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "homeozoic",
-   "file_id": null,
-   "ms": 10.01,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "delicateness",
-   "file_id": null,
-   "ms": 15.03,
-   "rows": 60,
+   "ms": 19,
+   "client_ms": 237.7,
+   "rows": 54,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "etching",
    "file_id": null,
-   "ms": 10.9,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "expilation",
-   "file_id": null,
-   "ms": 17.12,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "overpressure",
-   "file_id": null,
-   "ms": 13.66,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "winebibber",
-   "file_id": null,
-   "ms": 12.21,
-   "rows": 60,
+   "ms": 21,
+   "client_ms": 239.3,
+   "rows": 54,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "statefully",
    "file_id": null,
-   "ms": 10.05,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "novilunar",
-   "file_id": null,
-   "ms": 18.75,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "glutinosity",
-   "file_id": null,
-   "ms": 25.99,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "serpiginous",
-   "file_id": null,
-   "ms": 14.09,
-   "rows": 60,
+   "ms": 20,
+   "client_ms": 241.7,
+   "rows": 58,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "list",
    "file_id": null,
-   "ms": 9.64,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "magistrand",
-   "file_id": null,
-   "ms": 14.85,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "unbendingly",
-   "file_id": null,
-   "ms": 9.76,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "nonarterial",
-   "file_id": null,
-   "ms": 16.13,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "mid word",
-   "q": "isoeugenol",
-   "file_id": null,
-   "ms": 10.43,
-   "rows": 60,
+   "ms": 23,
+   "client_ms": 248.1,
+   "rows": 57,
    "fuzzy": false
   },
   {
    "cat": "mid word",
    "q": "overshine",
    "file_id": null,
-   "ms": 10.92,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "scruplesome",
-   "file_id": null,
-   "ms": 1.52,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "demulsion",
-   "file_id": null,
-   "ms": 5.12,
-   "rows": 31,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "focsle",
-   "file_id": null,
-   "ms": 2.54,
-   "rows": 9,
+   "ms": 24,
+   "client_ms": 242.5,
+   "rows": 57,
    "fuzzy": false
   },
   {
    "cat": "rare word",
    "q": "hemiageustia",
    "file_id": null,
-   "ms": 8.13,
-   "rows": 56,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "matte",
-   "file_id": null,
-   "ms": 2.2,
-   "rows": 6,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "withernam",
-   "file_id": null,
-   "ms": 8.61,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "jolliness",
-   "file_id": null,
-   "ms": 1.72,
-   "rows": 2,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "sphenic",
-   "file_id": null,
-   "ms": 2.57,
-   "rows": 7,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "huskiness",
-   "file_id": null,
-   "ms": 2.07,
-   "rows": 7,
+   "ms": 20,
+   "client_ms": 215.4,
+   "rows": 20,
    "fuzzy": false
   },
   {
    "cat": "rare word",
    "q": "lymphatic",
    "file_id": null,
-   "ms": 2.54,
+   "ms": 10,
+   "client_ms": 205.6,
    "rows": 10,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "zombi",
-   "file_id": null,
-   "ms": 1.7,
-   "rows": 3,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "prytaneum",
-   "file_id": null,
-   "ms": 2.94,
-   "rows": 13,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "armiferous",
-   "file_id": null,
-   "ms": 1.82,
-   "rows": 3,
    "fuzzy": false
   },
   {
    "cat": "rare word",
    "q": "clinoaxis",
    "file_id": null,
-   "ms": 1.58,
+   "ms": 11,
+   "client_ms": 208.3,
    "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "oralogist",
-   "file_id": null,
-   "ms": 1.85,
-   "rows": 4,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "diestock",
-   "file_id": null,
-   "ms": 1.43,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "sheldfowl",
-   "file_id": null,
-   "ms": 4.35,
-   "rows": 27,
    "fuzzy": false
   },
   {
    "cat": "rare word",
    "q": "scorpionid",
    "file_id": null,
-   "ms": 3.63,
+   "ms": 13,
+   "client_ms": 212.3,
    "rows": 19,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "graduand",
-   "file_id": null,
-   "ms": 1.91,
-   "rows": 4,
-   "fuzzy": false
-  },
-  {
-   "cat": "rare word",
-   "q": "bejan",
-   "file_id": null,
-   "ms": 3.4,
-   "rows": 17,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "press remarkable",
-   "file_id": null,
-   "ms": 3.61,
-   "rows": 13,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "postcritical assistency",
-   "file_id": null,
-   "ms": 1.91,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "shoupeltin cheapen",
-   "file_id": null,
-   "ms": 1.95,
-   "rows": 2,
    "fuzzy": false
   },
   {
    "cat": "two words",
    "q": "philopagan squirearchal",
    "file_id": null,
-   "ms": 1.96,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "overwet thickly",
-   "file_id": null,
-   "ms": 10.44,
-   "rows": 50,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "just wedging",
-   "file_id": null,
-   "ms": 9.49,
-   "rows": 46,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "unpensioning unschematic",
-   "file_id": null,
-   "ms": 1.98,
+   "ms": 19,
+   "client_ms": 215.0,
    "rows": 0,
    "fuzzy": false
   },
@@ -885,593 +316,144 @@
    "cat": "two words",
    "q": "lambaste study",
    "file_id": null,
-   "ms": 5.46,
+   "ms": 15,
+   "client_ms": 214.2,
    "rows": 24,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "barnyard cinct",
-   "file_id": null,
-   "ms": 6.19,
-   "rows": 20,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "resection satara",
-   "file_id": null,
-   "ms": 2.0,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "tappietoorie osteectopy",
-   "file_id": null,
-   "ms": 3.01,
-   "rows": 8,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "stereotomic moundiness",
-   "file_id": null,
-   "ms": 4.01,
-   "rows": 12,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "vinaigrous stagelike",
-   "file_id": null,
-   "ms": 1.89,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "scutigeral postliminium",
-   "file_id": null,
-   "ms": 1.93,
-   "rows": 0,
    "fuzzy": false
   },
   {
    "cat": "two words",
    "q": "bitten unseismic",
    "file_id": null,
-   "ms": 1.89,
+   "ms": 16,
+   "client_ms": 208.3,
    "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "pyrogenic jaguarete",
-   "file_id": null,
-   "ms": 1.93,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "philopagan magistrand",
-   "file_id": null,
-   "ms": 4.06,
-   "rows": 14,
    "fuzzy": false
   },
   {
    "cat": "two words",
    "q": "pectinite feminine",
    "file_id": null,
-   "ms": 1.87,
+   "ms": 10,
+   "client_ms": 227.8,
    "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "audit last",
-   "file_id": null,
-   "ms": 9.41,
-   "rows": 47,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "grant batoid",
-   "file_id": null,
-   "ms": 6.87,
-   "rows": 32,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "octachord taheen",
-   "file_id": null,
-   "ms": 2.38,
-   "rows": 4,
    "fuzzy": false
   },
   {
    "cat": "two words",
    "q": "centrally authorhood",
    "file_id": null,
-   "ms": 3.72,
+   "ms": 13,
+   "client_ms": 248.6,
    "rows": 12,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "octonary intershock",
-   "file_id": null,
-   "ms": 1.99,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "churchwarden pasang",
-   "file_id": null,
-   "ms": 2.02,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "each overwet",
-   "file_id": null,
-   "ms": 22.21,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "scrine thymate",
-   "file_id": null,
-   "ms": 3.23,
-   "rows": 8,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "review scratchable",
-   "file_id": null,
-   "ms": 1.94,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "feminine muckerism",
-   "file_id": null,
-   "ms": 2.57,
-   "rows": 6,
    "fuzzy": false
   },
   {
    "cat": "two words",
    "q": "remained sheyle",
    "file_id": null,
-   "ms": 1.96,
+   "ms": 15,
+   "client_ms": 210.3,
    "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "two words",
-   "q": "scutigeral discussed",
-   "file_id": null,
-   "ms": 1.89,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"back can\"",
-   "file_id": null,
-   "ms": 10.02,
-   "rows": 12,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"my lackey\"",
    "file_id": null,
-   "ms": 1.86,
+   "ms": 9,
+   "client_ms": 270.3,
    "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"zoodendrium can cespitose here\"",
-   "file_id": null,
-   "ms": 2.98,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"under darling\"",
-   "file_id": null,
-   "ms": 1.96,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"semicentury dashee\"",
-   "file_id": null,
-   "ms": 2.29,
-   "rows": 2,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"right inhabitancy Perceptually mentiferous\"",
    "file_id": null,
-   "ms": 2.14,
+   "ms": 10,
+   "client_ms": 199.4,
    "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"uninstituted obscenely uppush\"",
-   "file_id": null,
-   "ms": 1.96,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"oligospermia They\"",
-   "file_id": null,
-   "ms": 1.88,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"conatus charivari get\"",
-   "file_id": null,
-   "ms": 1.9,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"unimprison if\"",
-   "file_id": null,
-   "ms": 1.89,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"was which\"",
-   "file_id": null,
-   "ms": 9.33,
-   "rows": 9,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"sheyle little\"",
    "file_id": null,
-   "ms": 23.85,
-   "rows": 54,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"an microburet\"",
-   "file_id": null,
-   "ms": 2.88,
-   "rows": 4,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"lomentaceous Cysted extrafloral\"",
-   "file_id": null,
-   "ms": 1.81,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"semicomatose go like\"",
-   "file_id": null,
-   "ms": 2.16,
-   "rows": 1,
+   "ms": 39,
+   "client_ms": 272.7,
+   "rows": 21,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"Osteoplaque flushness\"",
    "file_id": null,
-   "ms": 1.8,
+   "ms": 9,
+   "client_ms": 202.3,
    "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"breadth did zoodendrium get\"",
-   "file_id": null,
-   "ms": 2.2,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"Prostatism might subcyaneous philopoet\"",
-   "file_id": null,
-   "ms": 2.02,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"overcasual since with then\"",
-   "file_id": null,
-   "ms": 2.28,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"at churchwarden obscenely\"",
-   "file_id": null,
-   "ms": 2.32,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"of novilunar\"",
-   "file_id": null,
-   "ms": 4.43,
-   "rows": 4,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"absinthol only\"",
    "file_id": null,
-   "ms": 2.08,
+   "ms": 10,
+   "client_ms": 288.4,
    "rows": 2,
-   "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"their man swipe each\"",
-   "file_id": null,
-   "ms": 2.02,
-   "rows": 1,
    "fuzzy": false
   },
   {
    "cat": "quoted phrase",
    "q": "\"Risk Register Q3 2019\"",
    "file_id": null,
-   "ms": 2.96,
+   "ms": 12,
+   "client_ms": 388.8,
    "rows": 4,
    "fuzzy": false
-  },
-  {
-   "cat": "quoted phrase",
-   "q": "\"zoodendrium pantun\"",
-   "file_id": null,
-   "ms": 3.24,
-   "rows": 2,
-   "fuzzy": false
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "flgonet",
-   "file_id": null,
-   "ms": 17.38,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "iditic",
-   "file_id": null,
-   "ms": 23.27,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "accepted",
-   "file_id": null,
-   "ms": 9.54,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "shaknly",
-   "file_id": null,
-   "ms": 13.3,
-   "rows": 60,
-   "fuzzy": true
   },
   {
    "cat": "typo (fuzzy)",
    "q": "treevally",
    "file_id": null,
-   "ms": 15.31,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "antherifrm",
-   "file_id": null,
-   "ms": 13.97,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "encsit",
-   "file_id": null,
-   "ms": 2.14,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "crollike",
-   "file_id": null,
-   "ms": 19.48,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "vinsoity",
-   "file_id": null,
-   "ms": 12.38,
-   "rows": 60,
+   "ms": 38,
+   "client_ms": 258.3,
+   "rows": 49,
    "fuzzy": true
   },
   {
    "cat": "typo (fuzzy)",
    "q": "pneumoedrma",
    "file_id": null,
-   "ms": 12.24,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "waavably",
-   "file_id": null,
-   "ms": 14.62,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "pyrogeic",
-   "file_id": null,
-   "ms": 12.31,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "nonvocallic",
-   "file_id": null,
-   "ms": 20.36,
-   "rows": 60,
+   "ms": 34,
+   "client_ms": 333.6,
+   "rows": 50,
    "fuzzy": true
   },
   {
    "cat": "typo (fuzzy)",
    "q": "unhieldable",
    "file_id": null,
-   "ms": 14.83,
-   "rows": 60,
+   "ms": 46,
+   "client_ms": 270.4,
+   "rows": 56,
    "fuzzy": true
-  },
-  {
-   "cat": "typo (fuzzy)",
-   "q": "misquuotation",
-   "file_id": null,
-   "ms": 18.4,
-   "rows": 60,
-   "fuzzy": true
-  },
-  {
-   "cat": "exclusion",
-   "q": "made -miracidium",
-   "file_id": null,
-   "ms": 41.8,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "sulphohaloid -ragesome",
-   "file_id": null,
-   "ms": 44.9,
-   "rows": 60,
-   "fuzzy": false
   },
   {
    "cat": "exclusion",
    "q": "well -postcritical",
    "file_id": null,
-   "ms": 40.64,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "coarseness -noneviction",
-   "file_id": null,
-   "ms": 47.84,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "made -burning",
-   "file_id": null,
-   "ms": 39.65,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "sheyle -this",
-   "file_id": null,
-   "ms": 62.58,
-   "rows": 60,
+   "ms": 49,
+   "client_ms": 272.6,
+   "rows": 37,
    "fuzzy": false
   },
   {
    "cat": "exclusion",
    "q": "unsifted -belliferous",
    "file_id": null,
-   "ms": 64.16,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "about -shakenly",
-   "file_id": null,
-   "ms": 39.77,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "people -haptenic",
-   "file_id": null,
-   "ms": 41.13,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "exclusion",
-   "q": "come -unpensioning",
-   "file_id": null,
-   "ms": 43.92,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "type filter",
-   "q": "they",
-   "kind": "pdf",
-   "file_id": null,
-   "ms": 30.86,
-   "rows": 60,
+   "ms": 75,
+   "client_ms": 279.9,
+   "rows": 29,
    "fuzzy": false
   },
   {
@@ -1479,44 +461,9 @@
    "q": "assistency",
    "kind": "pdf",
    "file_id": null,
-   "ms": 9.16,
-   "rows": 52,
-   "fuzzy": false
-  },
-  {
-   "cat": "type filter",
-   "q": "seepy",
-   "kind": "doc",
-   "file_id": null,
-   "ms": 3.17,
-   "rows": 9,
-   "fuzzy": false
-  },
-  {
-   "cat": "type filter",
-   "q": "course",
-   "kind": "doc",
-   "file_id": null,
-   "ms": 3.69,
-   "rows": 12,
-   "fuzzy": false
-  },
-  {
-   "cat": "type filter",
-   "q": "ulminic",
-   "kind": "text",
-   "file_id": null,
-   "ms": 4.6,
-   "rows": 17,
-   "fuzzy": false
-  },
-  {
-   "cat": "type filter",
-   "q": "postfetal",
-   "kind": "text",
-   "file_id": null,
-   "ms": 2.58,
-   "rows": 5,
+   "ms": 18,
+   "client_ms": 225.3,
+   "rows": 49,
    "fuzzy": false
   },
   {
@@ -1524,26 +471,334 @@
    "q": "bitten",
    "kind": "pdf",
    "file_id": null,
-   "ms": 8.11,
+   "ms": 19,
+   "client_ms": 232.1,
    "rows": 43,
    "fuzzy": false
   },
   {
-   "cat": "type filter",
-   "q": "slump",
-   "kind": "doc",
+   "cat": "accents / arabic",
+   "q": "cafe",
    "file_id": null,
-   "ms": 5.34,
+   "ms": 19,
+   "client_ms": 222.6,
+   "rows": 21,
+   "fuzzy": false
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "caf\u00e9 r\u00e9sum\u00e9",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 222.7,
+   "rows": 6,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "between",
+   "file_id": "c074a70b-05ef-42cc-9143-7158e18ae485",
+   "ms": 9,
+   "client_ms": 215.5,
+   "rows": 3,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "from",
+   "file_id": "ac7cdcd8-c24a-4fbf-8e78-ef54e729f7c4",
+   "ms": 19,
+   "client_ms": 216.5,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "well",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 262.2,
+   "rows": 37,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "said",
+   "file_id": null,
+   "ms": 48,
+   "client_ms": 254.8,
+   "rows": 27,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "between",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 252.7,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "come",
+   "file_id": null,
+   "ms": 43,
+   "client_ms": 282.8,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "dashee",
+   "file_id": null,
+   "ms": 132,
+   "client_ms": 348.4,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "most",
+   "file_id": null,
+   "ms": 874,
+   "client_ms": 1100.1,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "over",
+   "file_id": null,
+   "ms": 43,
+   "client_ms": 1047.6,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "made",
+   "file_id": null,
+   "ms": 46,
+   "client_ms": 278.8,
+   "rows": 30,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "before",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 329.4,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "unawakening",
+   "file_id": null,
+   "ms": 21,
+   "client_ms": 225.3,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "isoeugenol",
+   "file_id": null,
+   "ms": 19,
+   "client_ms": 218.8,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "delicateness",
+   "file_id": null,
+   "ms": 24,
+   "client_ms": 227.2,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "novilunar",
+   "file_id": null,
+   "ms": 28,
+   "client_ms": 237.6,
+   "rows": 22,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "nonarterial",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 235.7,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "focsle",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 204.3,
+   "rows": 9,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "huskiness",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 209.8,
+   "rows": 7,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "diestock",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 211.9,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "postcritical assistency",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 218.9,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "unpensioning unschematic",
+   "file_id": null,
+   "ms": 16,
+   "client_ms": 215.0,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "vinaigrous stagelike",
+   "file_id": null,
+   "ms": 16,
+   "client_ms": 205.0,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "grant batoid",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 221.3,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "scrine thymate",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 210.8,
+   "rows": 8,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"zoodendrium can cespitose here\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 217.0,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"conatus charivari get\"",
+   "file_id": null,
+   "ms": 13,
+   "client_ms": 206.3,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"semicomatose go like\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 259.1,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"at churchwarden obscenely\"",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 291.5,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "iditic",
+   "file_id": null,
+   "ms": 45,
+   "client_ms": 257.2,
+   "rows": 25,
+   "fuzzy": true
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "encsit",
+   "file_id": null,
+   "ms": 30,
+   "client_ms": 217.5,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "nonvocallic",
+   "file_id": null,
+   "ms": 45,
+   "client_ms": 328.9,
+   "rows": 29,
+   "fuzzy": true
+  },
+  {
+   "cat": "exclusion",
+   "q": "coarseness -noneviction",
+   "file_id": null,
+   "ms": 54,
+   "client_ms": 332.4,
    "rows": 24,
    "fuzzy": false
   },
   {
-   "cat": "type filter",
-   "q": "legal",
-   "kind": "pdf",
+   "cat": "exclusion",
+   "q": "people -haptenic",
    "file_id": null,
-   "ms": 11.99,
-   "rows": 60,
+   "ms": 52,
+   "client_ms": 405.1,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "ulminic",
+   "kind": "text",
+   "file_id": null,
+   "ms": 13,
+   "client_ms": 260.9,
+   "rows": 17,
    "fuzzy": false
   },
   {
@@ -1551,168 +806,1113 @@
    "q": "gastroscopic",
    "kind": "text",
    "file_id": null,
-   "ms": 2.92,
+   "ms": 12,
+   "client_ms": 218.6,
    "rows": 9,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "cafe",
-   "file_id": null,
-   "ms": 9.69,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "resume",
-   "file_id": null,
-   "ms": 10.05,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "sao paulo",
-   "file_id": null,
-   "ms": 15.78,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "zurich",
-   "file_id": null,
-   "ms": 10.38,
-   "rows": 60,
    "fuzzy": false
   },
   {
    "cat": "accents / arabic",
    "q": "naive",
    "file_id": null,
-   "ms": 10.49,
-   "rows": 60,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "caf\u00e9 r\u00e9sum\u00e9",
-   "file_id": null,
-   "ms": 2.62,
-   "rows": 6,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
-   "file_id": null,
-   "ms": 3.13,
-   "rows": 12,
-   "fuzzy": false
-  },
-  {
-   "cat": "accents / arabic",
-   "q": "\u062a\u0642\u0631\u064a\u0631",
-   "file_id": null,
-   "ms": 2.79,
-   "rows": 12,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "than",
-   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
-   "ms": 1.28,
-   "rows": 3,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "through",
-   "file_id": "76168641-5614-469d-baaf-3e41b55cc011",
-   "ms": 1.45,
-   "rows": 5,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "sheyle",
-   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
-   "ms": 1.85,
-   "rows": 9,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "between",
-   "file_id": "c074a70b-05ef-42cc-9143-7158e18ae485",
-   "ms": 1.41,
-   "rows": 3,
+   "ms": 19,
+   "client_ms": 226.3,
+   "rows": 24,
    "fuzzy": false
   },
   {
    "cat": "in one file",
    "q": "from",
    "file_id": "ade13db6-c817-4844-974d-45bf8b6f82a9",
-   "ms": 1.18,
+   "ms": 21,
+   "client_ms": 225.0,
    "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "about",
-   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
-   "ms": 1.42,
-   "rows": 4,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "from",
-   "file_id": "ac7cdcd8-c24a-4fbf-8e78-ef54e729f7c4",
-   "ms": 1.24,
-   "rows": 0,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "little",
-   "file_id": "9d80a91a-56b6-4ba7-bf6e-04eb84b1abcf",
-   "ms": 0.93,
-   "rows": 1,
-   "fuzzy": false
-  },
-  {
-   "cat": "in one file",
-   "q": "novicelike",
-   "file_id": "6e292c8c-9342-4abb-b69d-87fba9e07c1e",
-   "ms": 1.53,
-   "rows": 4,
    "fuzzy": false
   },
   {
    "cat": "in one file",
    "q": "novicelike",
    "file_id": "d294074f-d08a-4b3f-8663-507d0ab5f709",
-   "ms": 1.38,
+   "ms": 9,
+   "client_ms": 208.8,
    "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "raceme",
+   "file_id": null,
+   "ms": 54,
+   "client_ms": 265.9,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "sulphohaloid",
+   "file_id": null,
+   "ms": 46,
+   "client_ms": 265.1,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "then",
+   "file_id": null,
+   "ms": 43,
+   "client_ms": 256.1,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "between",
+   "file_id": null,
+   "ms": 44,
+   "client_ms": 266.5,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "revivalize",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 221.7,
+   "rows": 23,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "goosish",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 247.7,
+   "rows": 53,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "goodwife",
+   "file_id": null,
+   "ms": 32,
+   "client_ms": 241.7,
+   "rows": 27,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "glutinosity",
+   "file_id": null,
+   "ms": 34,
+   "client_ms": 241.8,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "isoeugenol",
+   "file_id": null,
+   "ms": 19,
+   "client_ms": 227.4,
+   "rows": 25,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "sphenic",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 202.4,
+   "rows": 7,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "oralogist",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 263.5,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "shoupeltin cheapen",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 242.9,
+   "rows": 2,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "tappietoorie osteectopy",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 273.6,
+   "rows": 8,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "pyrogenic jaguarete",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 211.3,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "churchwarden pasang",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 218.6,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"under darling\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 206.0,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"unimprison if\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 325.6,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"Prostatism might subcyaneous philopoet\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 224.9,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "flgonet",
+   "file_id": null,
+   "ms": 41,
+   "client_ms": 246.5,
+   "rows": 26,
+   "fuzzy": true
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "antherifrm",
+   "file_id": null,
+   "ms": 37,
+   "client_ms": 242.1,
+   "rows": 23,
+   "fuzzy": true
+  },
+  {
+   "cat": "exclusion",
+   "q": "sulphohaloid -ragesome",
+   "file_id": null,
+   "ms": 56,
+   "client_ms": 334.1,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "exclusion",
+   "q": "about -shakenly",
+   "file_id": null,
+   "ms": 56,
+   "client_ms": 265.5,
+   "rows": 23,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "seepy",
+   "kind": "doc",
+   "file_id": null,
+   "ms": 14,
+   "client_ms": 326.7,
+   "rows": 9,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "slump",
+   "kind": "doc",
+   "file_id": null,
+   "ms": 16,
+   "client_ms": 212.3,
+   "rows": 20,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "than",
+   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
+   "ms": 12,
+   "client_ms": 211.4,
+   "rows": 3,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "little",
+   "file_id": "9d80a91a-56b6-4ba7-bf6e-04eb84b1abcf",
+   "ms": 9,
+   "client_ms": 218.3,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "over",
+   "file_id": null,
+   "ms": 44,
+   "client_ms": 260.6,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "unsifted",
+   "file_id": null,
+   "ms": 62,
+   "client_ms": 274.6,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "unsifted",
+   "file_id": null,
+   "ms": 68,
+   "client_ms": 280.5,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "year",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 247.8,
+   "rows": 24,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "forestral",
+   "file_id": null,
+   "ms": 24,
+   "client_ms": 238.2,
+   "rows": 27,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "sialid",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 239.5,
+   "rows": 57,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "overpressure",
+   "file_id": null,
+   "ms": 22,
+   "client_ms": 229.1,
+   "rows": 21,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "scruplesome",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 267.3,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "jolliness",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 279.9,
+   "rows": 2,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "sheldfowl",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 221.8,
+   "rows": 21,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "barnyard cinct",
+   "file_id": null,
+   "ms": 14,
+   "client_ms": 246.9,
+   "rows": 20,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "philopagan magistrand",
+   "file_id": null,
+   "ms": 13,
+   "client_ms": 216.9,
+   "rows": 14,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "feminine muckerism",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 270.7,
+   "rows": 6,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"uninstituted obscenely uppush\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 215.2,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"lomentaceous Cysted extrafloral\"",
+   "file_id": null,
+   "ms": 14,
+   "client_ms": 216.6,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "shaknly",
+   "file_id": null,
+   "ms": 39,
+   "client_ms": 330.2,
+   "rows": 57,
+   "fuzzy": true
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "crollike",
+   "file_id": null,
+   "ms": 43,
+   "client_ms": 245.3,
+   "rows": 26,
+   "fuzzy": true
+  },
+  {
+   "cat": "exclusion",
+   "q": "made -burning",
+   "file_id": null,
+   "ms": 54,
+   "client_ms": 269.8,
+   "rows": 30,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "course",
+   "kind": "doc",
+   "file_id": null,
+   "ms": 13,
+   "client_ms": 204.9,
+   "rows": 12,
+   "fuzzy": false
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "sao paulo",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 224.5,
+   "rows": 20,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "through",
+   "file_id": "76168641-5614-469d-baaf-3e41b55cc011",
+   "ms": 9,
+   "client_ms": 216.3,
+   "rows": 5,
    "fuzzy": false
   },
   {
    "cat": "in one file",
    "q": "before",
    "file_id": "93c77222-ed27-496d-bd16-208f1177614a",
-   "ms": 1.28,
+   "ms": 10,
+   "client_ms": 208.9,
    "rows": 3,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "life",
+   "file_id": null,
+   "ms": 54,
+   "client_ms": 259.9,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "obscenely",
+   "file_id": null,
+   "ms": 93,
+   "client_ms": 302.2,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "splitfruit",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 235.7,
+   "rows": 55,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "magistrand",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 321.5,
+   "rows": 21,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "matte",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 214.1,
+   "rows": 6,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "graduand",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 247.5,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "scutigeral postliminium",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 217.8,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "each overwet",
+   "file_id": null,
+   "ms": 33,
+   "client_ms": 241.2,
+   "rows": 24,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"semicentury dashee\"",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 206.0,
+   "rows": 2,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"overcasual since with then\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 254.4,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "accepted",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 322.6,
+   "rows": 54,
+   "fuzzy": false
+  },
+  {
+   "cat": "exclusion",
+   "q": "made -miracidium",
+   "file_id": null,
+   "ms": 51,
+   "client_ms": 329.9,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "postfetal",
+   "kind": "text",
+   "file_id": null,
+   "ms": 12,
+   "client_ms": 207.6,
+   "rows": 5,
+   "fuzzy": false
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "\u062a\u0642\u0631\u064a\u0631",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 218.0,
+   "rows": 12,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "through",
+   "file_id": null,
+   "ms": 54,
+   "client_ms": 324.1,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "zoodendrium",
+   "file_id": null,
+   "ms": 76,
+   "client_ms": 301.2,
+   "rows": 32,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "much",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 254.1,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "corupay",
+   "file_id": null,
+   "ms": 26,
+   "client_ms": 251.1,
+   "rows": 27,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "serpiginous",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 235.5,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "zombi",
+   "file_id": null,
+   "ms": 14,
+   "client_ms": 303.3,
+   "rows": 3,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "resection satara",
+   "file_id": null,
+   "ms": 21,
+   "client_ms": 214.4,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "octachord taheen",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 212.5,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"back can\"",
+   "file_id": null,
+   "ms": 18,
+   "client_ms": 220.0,
+   "rows": 12,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"zoodendrium pantun\"",
+   "file_id": null,
+   "ms": 12,
+   "client_ms": 221.6,
+   "rows": 2,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "misquuotation",
+   "file_id": null,
+   "ms": 40,
+   "client_ms": 273.0,
+   "rows": 31,
+   "fuzzy": true
+  },
+  {
+   "cat": "type filter",
+   "q": "they",
+   "kind": "pdf",
+   "file_id": null,
+   "ms": 44,
+   "client_ms": 271.5,
+   "rows": 36,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "about",
+   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
+   "ms": 12,
+   "client_ms": 212.7,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "only",
+   "file_id": null,
+   "ms": 46,
+   "client_ms": 254.2,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "about",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 250.8,
+   "rows": 23,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "expilation",
+   "file_id": null,
+   "ms": 29,
+   "client_ms": 281.5,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "withernam",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 229.5,
+   "rows": 20,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "just wedging",
+   "file_id": null,
+   "ms": 18,
+   "client_ms": 221.8,
+   "rows": 39,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "octonary intershock",
+   "file_id": null,
+   "ms": 18,
+   "client_ms": 208.5,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"breadth did zoodendrium get\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 208.6,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "waavably",
+   "file_id": null,
+   "ms": 35,
+   "client_ms": 233.4,
+   "rows": 21,
+   "fuzzy": true
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "resume",
+   "file_id": null,
+   "ms": 22,
+   "client_ms": 232.7,
+   "rows": 21,
    "fuzzy": false
   },
   {
    "cat": "in one file",
    "q": "another",
    "file_id": "b95e7fb0-04c1-456d-a807-87d262dc7d9d",
-   "ms": 1.24,
+   "ms": 9,
+   "client_ms": 209.1,
    "rows": 2,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "here",
+   "file_id": null,
+   "ms": 41,
+   "client_ms": 256.2,
+   "rows": 29,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "homeozoic",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 233.9,
+   "rows": 46,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "bejan",
+   "file_id": null,
+   "ms": 20,
+   "client_ms": 248.5,
+   "rows": 17,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "audit last",
+   "file_id": null,
+   "ms": 23,
+   "client_ms": 226.3,
+   "rows": 40,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"an microburet\"",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 207.8,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "exclusion",
+   "q": "sheyle -this",
+   "file_id": null,
+   "ms": 75,
+   "client_ms": 291.6,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629",
+   "file_id": null,
+   "ms": 12,
+   "client_ms": 201.2,
+   "rows": 12,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "time",
+   "file_id": null,
+   "ms": 42,
+   "client_ms": 247.2,
+   "rows": 30,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "demulsion",
+   "file_id": null,
+   "ms": 15,
+   "client_ms": 232.0,
+   "rows": 22,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "overwet thickly",
+   "file_id": null,
+   "ms": 19,
+   "client_ms": 219.7,
+   "rows": 22,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"was which\"",
+   "file_id": null,
+   "ms": 35,
+   "client_ms": 235.6,
+   "rows": 9,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "pyrogeic",
+   "file_id": null,
+   "ms": 36,
+   "client_ms": 251.6,
+   "rows": 55,
+   "fuzzy": true
+  },
+  {
+   "cat": "in one file",
+   "q": "novicelike",
+   "file_id": "6e292c8c-9342-4abb-b69d-87fba9e07c1e",
+   "ms": 10,
+   "client_ms": 269.6,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "report",
+   "file_id": null,
+   "ms": 24,
+   "client_ms": 257.4,
+   "rows": 55,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "armiferous",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 206.7,
+   "rows": 3,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"oligospermia They\"",
+   "file_id": null,
+   "ms": 9,
+   "client_ms": 205.8,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "type filter",
+   "q": "legal",
+   "kind": "pdf",
+   "file_id": null,
+   "ms": 21,
+   "client_ms": 338.9,
+   "rows": 60,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "over",
+   "file_id": null,
+   "ms": 41,
+   "client_ms": 328.6,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "rare word",
+   "q": "prytaneum",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 207.9,
+   "rows": 13,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "scutigeral discussed",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 209.7,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "accents / arabic",
+   "q": "zurich",
+   "file_id": null,
+   "ms": 19,
+   "client_ms": 215.3,
+   "rows": 21,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "winebibber",
+   "file_id": null,
+   "ms": 21,
+   "client_ms": 215.3,
+   "rows": 27,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "review scratchable",
+   "file_id": null,
+   "ms": 17,
+   "client_ms": 211.9,
+   "rows": 0,
+   "fuzzy": false
+  },
+  {
+   "cat": "in one file",
+   "q": "sheyle",
+   "file_id": "65c3f7c3-12de-47e7-9b25-824c4f2c797b",
+   "ms": 10,
+   "client_ms": 215.5,
+   "rows": 9,
+   "fuzzy": false
+  },
+  {
+   "cat": "two words",
+   "q": "press remarkable",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 206.4,
+   "rows": 13,
+   "fuzzy": false
+  },
+  {
+   "cat": "exclusion",
+   "q": "come -unpensioning",
+   "file_id": null,
+   "ms": 55,
+   "client_ms": 281.0,
+   "rows": 26,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "unbendingly",
+   "file_id": null,
+   "ms": 19,
+   "client_ms": 235.1,
+   "rows": 55,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"their man swipe each\"",
+   "file_id": null,
+   "ms": 10,
+   "client_ms": 224.2,
+   "rows": 1,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "much",
+   "file_id": null,
+   "ms": 46,
+   "client_ms": 290.9,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "quoted phrase",
+   "q": "\"of novilunar\"",
+   "file_id": null,
+   "ms": 12,
+   "client_ms": 242.0,
+   "rows": 4,
+   "fuzzy": false
+  },
+  {
+   "cat": "common word",
+   "q": "through",
+   "file_id": null,
+   "ms": 44,
+   "client_ms": 253.9,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "mid word",
+   "q": "charismatic",
+   "file_id": null,
+   "ms": 25,
+   "client_ms": 234.8,
+   "rows": 28,
+   "fuzzy": false
+  },
+  {
+   "cat": "typo (fuzzy)",
+   "q": "vinsoity",
+   "file_id": null,
+   "ms": 35,
+   "client_ms": 258.6,
+   "rows": 53,
+   "fuzzy": true
+  },
+  {
+   "cat": "two words",
+   "q": "stereotomic moundiness",
+   "file_id": null,
+   "ms": 11,
+   "client_ms": 220.9,
+   "rows": 12,
    "fuzzy": false
   }
  ]

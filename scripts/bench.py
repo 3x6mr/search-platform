@@ -180,10 +180,15 @@ async def run_http(url: str, token: str, queries, concurrency: int) -> list[dict
                 params["type"] = item["kind"]
             if item.get("file_id"):
                 params["file_id"] = str(item["file_id"])
-            async with sem:
-                t = time.perf_counter()
-                r = await client.get("/search", params=params)
-                rtt = (time.perf_counter() - t) * 1000
+            while True:
+                async with sem:
+                    t = time.perf_counter()
+                    r = await client.get("/search", params=params)
+                    rtt = (time.perf_counter() - t) * 1000
+                if r.status_code != 429:
+                    break
+                # The API limits each user to ~2 searches/s; wait as told, don't time it.
+                await asyncio.sleep(float(r.headers.get("Retry-After", "1")))
             r.raise_for_status()
             body = r.json()
             out.append(
