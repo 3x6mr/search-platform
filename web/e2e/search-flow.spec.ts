@@ -39,6 +39,7 @@ test("sign in → upload → search → open at the passage → delete", async (
 
   // Sign in
   await page.goto("/");
+  await page.waitForLoadState("networkidle"); // a hidden copy of the page exists while it streams
   await expect(page).toHaveURL(/\/login/);
   await page.getByLabel("Email").fill(email!);
   await page.getByLabel("Password").fill(password!);
@@ -57,6 +58,7 @@ test("sign in → upload → search → open at the passage → delete", async (
   // Search with the "/" shortcut
   await page.keyboard.press("/");
   await expect(page).toHaveURL(/\/search/);
+  await expect(page.locator("#search-input")).toBeVisible();
   await page.locator("#search-input").fill(word);
   const result = page.getByRole("link", { name: /Page 2/ }).first();
   await expect(result).toBeVisible();
@@ -71,8 +73,12 @@ test("sign in → upload → search → open at the passage → delete", async (
   // Clean up
   await page.getByRole("link", { name: "Files" }).click();
   page.once("dialog", (d) => d.accept());
+  const deleted = page.waitForResponse(
+    (r) => r.request().method() === "DELETE" && r.url().includes("/files/") && r.ok(),
+  );
   await page.getByRole("button", { name: `Delete ${name}` }).click();
   await expect(row).toHaveCount(0);
+  await deleted; // the row disappears at once; make sure the server really deleted it
 });
 
 test("signed-out visitors are sent to the login page and the API refuses them", async ({ page, request }) => {

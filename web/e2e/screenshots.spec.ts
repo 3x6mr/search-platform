@@ -24,6 +24,7 @@ async function shot(page: import("@playwright/test").Page, name: string) {
 test("README screenshots", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto("/login");
+  await page.waitForLoadState("networkidle"); // a hidden copy of the page exists while it streams
   await shot(page, "1-sign-in");
   await page.getByLabel("Email").fill(process.env.E2E_EMAIL!);
   await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);

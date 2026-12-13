@@ -7,6 +7,8 @@ second**.
 **Live:** https://search-platform-blond.vercel.app
 **Test login:** `demo@example.com` / `Demo-Iq1PsyPfrlvlsc` (a shared demo account with 1,216 sample files: PDFs, Word, text, video and audio)
 **Technical note:** [docs/TECHNICAL-NOTE.md](docs/TECHNICAL-NOTE.md): storage, processing, search, scaling to 1M files, cost
+**Demo video (1 min):** [docs/demo/demo.mp4](docs/demo/demo.mp4)
+**Q&A** (optimizations, security, stack, next steps): [docs/QA.md](docs/QA.md)
 
 | Search | Opens at the passage | Video at the second |
 |---|---|---|
