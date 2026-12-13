@@ -1,93 +1,83 @@
 # Technical note
 
-How files are stored, processed and searched; how it scales to 1,000,000 files; what it costs.
+How files are stored, processed and searched, how the design scales to 1,000,000 files, and what
+it costs to run.
 
 ```mermaid
 flowchart LR
-  B[Browser] -- sign-in --> SA[Supabase Auth]
-  B -- pages --> W[Next.js on Vercel]
-  B -- "API calls (JWT)" --> A[FastAPI on Railway]
-  B -- "presigned PUT / GET" --> R2[(Cloudflare R2<br/>private bucket)]
-  A -- metadata, search --> PG[(Postgres on Supabase<br/>files · chunks · jobs)]
-  A -- presigns --> R2
-  K[Worker on Railway] -- "claim job<br/>(SKIP LOCKED)" --> PG
-  K -- "download, extract" --> R2
+  B[Browser] -- "presigned upload / view" --> R2[(Cloudflare R2<br/>private bucket)]
+  B -- "API calls (signed-in)" --> A[FastAPI · Railway]
+  A -- metadata, search --> PG[(Postgres · Supabase)]
+  K[Worker · Railway] -- "claims jobs" --> PG
+  K -- "reads files" --> R2
   K -- "audio" --> G[Groq Whisper]
-  K -- "passages + locations" --> PG
 ```
 
-## 1. Storage
+## Storage
 
-- **Bytes never pass through our servers.** The browser asks the API to start an upload, gets
-  presigned URLs for 8 MB parts, and PUTs them straight to a **private R2 bucket**; the API then
-  completes the multipart upload and checks the real stored size (≤ 50 MB). Interrupted uploads
-  resume from the parts already stored.
-- Key layout: `users/{owner_id}/{file_id}/original.{ext}`, plus `viewer.pdf` for Word files.
-- Files are shown through **signed GET URLs valid for 5 minutes**; the video player renews an
-  expired URL and resumes at the same second.
-- Metadata (name, kind, size, status, pages, duration) lives in Postgres; every row carries
-  `owner_id`, every query filters by it, and Row Level Security is on as a second wall.
+- **Files go straight from the browser to a private Cloudflare R2 bucket** through presigned
+  links, in 8 MB parts that resume after a dropped connection. File bytes never pass through
+  our servers.
+- Each file lives at `users/{user}/{file}/original.{ext}`. A Word file also gets a `viewer.pdf`.
+  Files are viewed through links that expire after 5 minutes.
+- Postgres holds the details of each file (name, type, size, status, pages or duration). Every
+  query filters by the signed-in user, and Row Level Security enforces the same rule a second
+  time. Each account can store up to 500 MB.
 
-## 2. Processing
+## Processing
 
-1. Upload complete → a `jobs` row is queued in the same transaction as the file's status change.
-2. The **worker** claims jobs with `FOR UPDATE SKIP LOCKED` (safe with any number of workers),
-   checks the file's first bytes match its extension, and runs the extractor **in a child process
-   with a 10-minute and 1 GB limit**, as a non-root user.
-3. Extractor per type, each returning **passages of ~80–150 words with an exact location**:
+1. Finishing an upload queues a job in the same transaction that marks the file as uploaded.
+2. A **worker** claims jobs safely (`FOR UPDATE SKIP LOCKED`), checks that the file's content
+   matches its type, and extracts its text in a separate process limited to 10 minutes and
+   1 GB of memory.
+3. Each file type has its own extractor, and every passage (about 80–150 words) is saved with
+   its exact location:
+   - **PDF:** text and line positions; scanned pages are read with OCR (English and Arabic).
+     Location: page and highlight boxes.
+   - **Word:** converted to PDF by LibreOffice, then handled like a PDF. Location: page and boxes.
+   - **Text and Markdown:** split into paragraphs. Location: character positions.
+   - **Video and audio:** ffmpeg extracts the audio, Groq Whisper transcribes it, and the
+     transcript is cut into 15–30 second passages. Location: start and end second.
+4. The file is marked **Ready**. A failure is retried 3 times. A file that can never work (for
+   example, a corrupt one) fails at once, with the reason and a Retry button.
 
-   | Type | How | Location stored |
-   |---|---|---|
-   | PDF | PyMuPDF text with line positions; pages without text are OCR'd (Tesseract, English + Arabic) | page + highlight rectangles |
-   | DOCX | LibreOffice converts to PDF (macros never run), then as PDF; the PDF is kept for viewing | page + rectangles |
-   | TXT / MD | paragraphs | character offsets |
-   | Video / audio | ffmpeg extracts mono 16 kHz audio in 10-minute pieces → Groq Whisper with segment timestamps → 15–30 s passages | start / end seconds |
+## Search
 
-4. Passages are written atomically; the file becomes **Ready**. Failures retry 3 times with
-   backoff; files that can never work (corrupt, no audio) fail at once with a clear reason and a
-   Retry button.
+- Postgres full-text search, using a GIN index on every passage. It ignores accents, so it works
+  for English, French and Arabic, and supports `"exact phrases"`, `-exclusions`, a filter by file
+  type, and search within one file.
+- Each search is one SQL query:
+  1. Rank the matching passages and keep the best 300.
+  2. Add their file details and boost exact phrase matches.
+  3. Keep at most 3 passages per file.
+  4. Build highlighted snippets only for the ~20 results shown.
+- **Typo correction:** if nothing matches, each word is checked against that user's own
+  vocabulary and the search runs again.
+- **Opening a result:** the link carries the location. `?page=4` opens the document on that page
+  with the words marked. `?t=26` starts the video at 0:26.
+- **Measured in production** (1,216 files, 15,716 passages, 200 queries): **p50 20 ms, p95 56 ms**
+  of server time, against a 300 ms target.
 
-## 3. Search
+## Scaling to 1,000,000 files
 
-- Each passage has a generated `tsvector` (accent-insensitive `simple` config, so English,
-  French and Arabic all work) with a **GIN index**.
-- One SQL statement: rank matches on passages only (`ts_rank_cd`, top 300) → join file details →
-  boost exact phrases → keep ≤ 3 passages per file → build `ts_headline` snippets **only for the
-  ~20 rows returned**. Supports `"exact phrases"`, `-exclusions`, a type filter and search within
-  one file.
-- **Typos:** when nothing matches, each word is corrected against that user's own vocabulary
-  (a `lexemes` table kept by a trigger; trigram similarity + edit distance) and the search reruns:
-  "quartrly revenu" → "showing results for quarterly revenue".
-- **Opening a result:** the link carries the location: `?page=4` opens the PDF viewer on that
-  page with the words marked and the passage tinted (from the stored rectangles); `?t=26` starts
-  the video at 0:26 with the transcript line highlighted. Prev/Next steps through every match.
+Assume about 5 TB of files, about 150 million passages, and 20% of files being video.
 
-**Measured** (production, 1,216 files / 4,494 pages / 15,716 passages, 200 queries over 10
-categories, [`docs/benchmark.json`](benchmark.json)): server time **p50 20 ms, p95 56 ms, p99 93 ms**
-(target p95 < 300 ms). End-to-end from a laptop outside the US, p50 ≈ 240 ms, mostly network distance.
+| Part | What changes |
+|---|---|
+| Uploads and storage | Nothing. Uploads already go straight to R2, and R2 charges nothing for downloads. |
+| API | More instances behind a load balancer (it keeps no state), with rate limits moved to Redis. |
+| Processing | Separate queues for documents and media, so a long video never delays a PDF; more workers when a queue grows. Workers can already run in parallel safely. |
+| Search | Split the passages table by user and add read replicas. Past about 100 million passages, move search to a dedicated engine (OpenSearch or Typesense) fed from Postgres, which stays the source of truth. |
+| Database | Larger Supabase compute behind the connection pooler, which the app already uses. |
 
-## 4. Scaling to 1,000,000 files
-
-Assume ~5 TB of files, ~150 M passages, 20% video.
-
-| Layer | Change | Why |
-|---|---|---|
-| Uploads | none | Direct-to-R2 already scales; R2 has no egress fees. |
-| API | 2+ instances behind the load balancer; rate limits move to Redis | Stateless already; autoscale on latency. |
-| Processing | Separate queues for documents and media; autoscale workers on queue depth | A 1-hour video never delays a PDF; jobs already claim safely in parallel. |
-| Transcription | Stay on Groq for bursts, or self-host faster-whisper on GPU workers | Cost and throughput control at 30k+ hours. |
-| Search | Partition `chunks` by owner hash and add read replicas; past ~100 M passages move search to a dedicated engine (OpenSearch / Typesense) fed from Postgres | Each query only touches one user's partition; Postgres stays the source of truth. |
-| Database | Larger Supabase compute, transaction pooler (already used) | Connection count stays flat as workers grow. |
-| Semantic search (optional) | pgvector embeddings per passage, hybrid ranking | Finds meaning, not only words. |
-
-## 5. Cost (USD per month, estimates)
+## Cost (USD per month, estimates)
 
 | Item | Today (≈1,000 files) | 1,000,000 files |
 |---|---|---|
-| Web (Vercel) | $0 Hobby | ~$20–50 |
-| API + worker (Railway) | ~$5 (Hobby, usage included) | ~$200–500 autoscaled |
-| Postgres (Supabase) | $0 Free (Pro $25 for backups/no pause) | ~$200–400 |
-| Search engine | included in Postgres | ~$300–800 if moved to a cluster |
-| R2 storage | ~$0 (free 10 GB) | ~$75 (5 TB × $0.015) |
-| Transcription (Groq $0.04/h) | < $1 one-time | ≈ $1,300 one-time for 33k hours, then new uploads only |
-| **Total recurring** | **≈ $5–30** | **≈ $800–1,800** |
+| Web (Vercel) | $0 | $20–50 |
+| API and worker (Railway) | about $5 | $200–500 |
+| Postgres (Supabase) | $0 (Pro: $25) | $200–400 |
+| Search engine | included in Postgres | $300–800, if moved to a cluster |
+| R2 storage ($0.015 per GB) | about $0 (10 GB free) | about $75 |
+| Transcription ($0.04 per hour) | under $1, one-time | about $1,300 one-time for 33,000 hours, then new uploads only |
+| **Total per month** | **about $5–30** | **about $800–1,800** |
