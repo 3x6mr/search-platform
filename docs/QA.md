@@ -25,26 +25,28 @@ where the answer is.
 
 ### Searching
 
-- **Fast queries.** These are measured in production over 1,216 files and 15,716 passages:
-  **p50 20 ms, p95 56 ms** of server time, against a 300 ms target. I got there by:
-  - storing passages with a pre-built full-text index (GIN), so a search doesn't read every file;
-  - ranking the passages first and keeping the best 300, then attaching file details only to
-    those;
-  - building the highlighted snippets (the most expensive step) only for the ~20 results that
-    are actually shown;
-  - correcting typos against each user's own vocabulary, which a database trigger keeps up to
-    date, so correction is a small lookup instead of a scan over all text;
-  - using a connection pool behind Supabase's pooler, and putting the API in the same region as
-    the database.
-  - **Benchmarked rather than assumed:** `scripts/bench.py` runs 200 realistic queries, cold and
-    warm, and saves the results.
-- **Search while typing.** Results update as you type, after a short pause. Every search is a
-  link you can share or bookmark. Press `/` from anywhere to jump to the search box.
-- **Forgiving search.** It ignores accents (café = cafe), supports `"exact phrases"` and
-  `-exclusions`, and fixes typos ("quartrly revenu" → *showing results for "quarterly revenue"*).
-  Searches can be narrowed to one file type or one file.
-- **Helpful when nothing is found.** It offers to search all file types, suggests dropping quotes
-  or using fewer words, and reminds you that files still processing aren't searchable yet.
+- **Search is very fast.** On the live site, with 1,216 files, a typical search takes
+  **0.02 seconds**, and 95 out of 100 searches take under **0.06 seconds**. The goal was under
+  0.3 seconds. How:
+  - **An index, like the one at the back of a book.** The app doesn't read every file on each
+    search. It looks the words up in a ready-made index that points straight to the right
+    passages.
+  - **Best results first, extra work only for those.** It picks the best 300 passages, adds file
+    details only to them, and prepares the highlighted previews only for the ~20 results you
+    actually see.
+  - **Typo fixes are quick.** The app keeps a list of the words in each user's files, so fixing a
+    typo is a quick lookup in that list.
+  - **Short distances.** The server and the database are in the same data center, and connections
+    to the database are reused instead of opened for every search.
+  - **Measured, not guessed.** A test script runs 200 real searches and records how long each one
+    takes.
+- **Results appear as you type**, after a short pause. You can copy the page link to share or save
+  a search, and press `/` anywhere to jump to the search box.
+- **Forgiving search.** It ignores accents (café = cafe), finds exact phrases in `"quotes"`, leaves
+  out words marked with `-`, and fixes typos ("quartrly revenu" → "quarterly revenue"). You can
+  also search just one file type or just one file.
+- **Help when nothing is found.** It offers to search all file types, suggests removing quotes or
+  using fewer words, and reminds you that files still being processed aren't searchable yet.
 
 ### Opening a result
 
